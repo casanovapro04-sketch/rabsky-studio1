@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6fb">
+  <meta name="description" content="Pilih cabang, layanan, barber, dan jadwal booking Rabsky Barbershop.">
+  <title>Booking_Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #2874e8; --blue-dark: #1d5fbe; --red: #ef4244; --ink: #1b2b42;
+      --muted: #68778f; --paper: #f3f6fb; --line: #e3eaf2; --white: #fff;
+      --sans: "DM Sans", Arial, sans-serif; --display: "Barlow Condensed", Impact, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--sans); background-color: var(--paper); background-image: radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.9), transparent 38%), repeating-linear-gradient(135deg, transparent 0 34px, rgba(40,116,232,.035) 35px 37px, transparent 38px 70px); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { height: 75px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #fff; box-shadow: 0 4px 18px rgba(34,75,135,.09); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--blue); border-radius: 12px 12px 12px 3px; color: var(--red); font: 800 24px var(--display); transform: rotate(-4deg); }
+    .brand-word span { display: block; color: var(--blue); line-height: .95; }
+    .brand-word small { color: var(--red); font-size: 8px; letter-spacing: .38em; }
+    .top-links { display: flex; gap: 10px; align-items: center; }
+    .top-link { padding: 10px 14px; border: 1px solid #d6dce2; border-radius: 8px; color: var(--ink); font-size: 11px; font-weight: 700; }
+    .top-link:hover { border-color: var(--blue); color: var(--blue); }
+    .layout { min-height: calc(100vh - 75px); display: grid; grid-template-columns: 350px minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 0; height: calc(100vh - 75px); overflow-y: auto; padding: 24px 0; background: #fff; border-right: 1px solid #e6e9ed; }
+    .side-top { padding: 0 22px 18px; border-bottom: 1px solid #eff1f3; }
+    .back-link { display: inline-grid; width: 42px; height: 42px; margin-bottom: 16px; place-items: center; border: 1px solid #e6e9ed; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,.08); color: var(--muted); font-size: 22px; }
+    .side-top h1 { margin: 0; font: 700 28px/.98 var(--display); }
+    .mode-label { display: inline-block; margin-top: 9px; color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .steps { margin: 0; padding: 0; list-style: none; }
+    .step { position: relative; display: flex; align-items: center; gap: 13px; min-height: 67px; padding: 11px 22px; color: #777f88; border-left: 4px solid transparent; }
+    .step.active { background: #eaf2ff; color: var(--ink); border-left-color: var(--blue); }
+    .step.done { color: #526579; }
+    .step-icon { width: 21px; color: var(--blue); font-size: 18px; text-align: center; }
+    .step-name { font-size: 12px; font-weight: 700; }
+    .step-detail { margin-top: 4px; color: #77818e; font-size: 10px; }
+    .side-summary { margin: 18px 16px; padding: 15px; border: 1px solid #e6e9ed; border-radius: 10px; background: #fbfcfd; }
+    .side-summary h2 { margin: 0 0 10px; color: var(--muted); font: 700 17px var(--display); text-transform: uppercase; }
+    .summary-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; color: #657185; font-size: 10px; border-top: 1px solid #edf0f2; }
+    .summary-line strong { color: var(--ink); text-align: right; }
+    .main { min-width: 0; padding: 34px clamp(22px, 4vw, 56px) 60px; }
+    .main-inner { width: min(1050px, 100%); margin: 0 auto; }
+    .stage-heading { margin: 9px 0 19px; }
+    .stage-heading h2 { margin: 0; font: 700 clamp(31px, 4vw, 40px)/.95 var(--display); }
+    .stage-heading p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+    .step-count { color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .panel { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.97); box-shadow: 0 10px 28px rgba(35,75,130,.08); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #58677b; font-size: 11px; font-weight: 700; }
+    .field input, .field select { width: 100%; height: 47px; padding: 0 13px; border: 1px solid #e2e6ea; border-radius: 9px; outline: 0; background: #fff; color: var(--ink); font-size: 12px; }
+    .field input:focus, .field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(40,116,232,.12); }
+    .gender-options { display: flex; gap: 18px; align-items: center; height: 44px; }
+    .gender-options label { display: inline-flex; align-items: center; gap: 7px; color: #526176; font-size: 12px; font-weight: 500; }
+    .gender-options input { accent-color: var(--blue); }
+    .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; }
+    .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 19px; border: 1px solid var(--blue); border-radius: 8px; background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; transition: background .15s, transform .15s; }
+    .btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .btn.secondary { border-color: #d3d9df; background: #fff; color: var(--ink); }
+    .btn.secondary:hover { border-color: var(--blue); color: var(--blue); background: #fff; }
+    .btn:disabled { cursor: not-allowed; opacity: .48; transform: none; }
+    .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .store-card, .artist-card { overflow: hidden; border: 1px solid #e1e5e9; border-radius: 12px; background: #fff; transition: border-color .16s, box-shadow .16s, transform .16s; }
+    .store-card:hover, .artist-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .store-card.selected, .artist-card.selected { border: 2px solid var(--blue); box-shadow: 0 0 0 3px rgba(40,116,232,.12); }
+    .store-image { height: 180px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #1d5fbe, #58a0ed); font-size: 52px; }
+    .store-card:nth-child(2) .store-image { background: linear-gradient(135deg, #2457a1, #4a8fe0); }
+    .store-card:nth-child(3) .store-image { background: linear-gradient(135deg, #354f77, #819ac0); }
+    .store-info { padding: 15px; }
+    .store-info h3 { margin: 0 0 7px; font: 700 22px var(--display); text-transform: uppercase; }
+    .store-info p { min-height: 52px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .store-info button { width: 100%; margin-top: 13px; }
+    .service-list { display: grid; gap: 14px; }
+    .service-card { display: grid; grid-template-columns: 170px minmax(0, 1fr); min-height: 175px; overflow: hidden; border: 1px solid #e5e8eb; border-radius: 12px; background: #fff; }
+    .service-art { display: grid; place-items: center; color: #fff; background: linear-gradient(140deg, #1d5fbe, #2874e8); font-size: 48px; }
+    .service-card:nth-child(2) .service-art { background: linear-gradient(140deg, #244f91, #4a8fe0); }
+    .service-card:nth-child(3) .service-art { background: linear-gradient(140deg, #354f77, #819ac0); }
+    .service-info { padding: 18px 21px; }
+    .service-info h3 { margin: 0; font: 700 24px var(--display); text-transform: uppercase; }
+    .service-info p { margin: 7px 0 12px; color: #667387; font-size: 11px; line-height: 1.6; }
+    .service-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .service-meta span { color: var(--blue); font-size: 12px; font-weight: 700; }
+    .service-meta small { margin-left: 10px; color: var(--muted); font-size: 10px; font-weight: 500; }
+    .service-info button { min-height: 34px; padding: 0 12px; }
+    .artist-tools { display: flex; gap: 10px; margin-bottom: 16px; }
+    .artist-tools input { flex: 1; height: 42px; padding: 0 13px; border: 1px solid #e1e5e9; border-radius: 8px; outline: 0; font-size: 11px; }
+    .artist-tools select { width: 145px; padding: 0 10px; border: 1px solid #e1e5e9; border-radius: 8px; background: #fff; color: var(--ink); font-size: 11px; }
+    .artist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .artist-card { position: relative; padding: 12px; cursor: pointer; }
+    .artist-photo { height: 175px; display: grid; place-items: center; border-radius: 8px; background: linear-gradient(145deg, #4c96e8, #1d5fbe); color: rgba(255,255,255,.9); font: 700 63px var(--display); }
+    .artist-card:nth-child(2) .artist-photo { background: linear-gradient(145deg, #2868c8, #183d70); }
+    .artist-card:nth-child(3) .artist-photo { background: linear-gradient(145deg, #607da7, #263c57); }
+    .artist-tags { display: flex; justify-content: space-between; gap: 6px; margin: 9px 0 6px; }
+    .artist-tags span { padding: 4px 8px; border-radius: 12px; background: #f1f8fb; color: var(--blue); font-size: 9px; font-weight: 700; }
+    .artist-card h3 { margin: 0; font: 700 22px var(--display); }
+    .artist-card p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+    .calendar-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 25px; }
+    .calendar { border: 1px solid #e5e8eb; border-radius: 11px; overflow: hidden; }
+    .calendar-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 13px; border-bottom: 1px solid #e5e8eb; }
+    .calendar-head strong { font: 700 22px var(--display); }
+    .month-nav { width: 31px; height: 31px; border: 0; border-radius: 50%; background: #f3f5f7; color: var(--ink); font-size: 17px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); padding: 9px; }
+    .weekday, .day { display: grid; min-height: 38px; place-items: center; font-size: 10px; }
+    .weekday { color: var(--muted); font-weight: 700; }
+    .day { width: 35px; min-height: 35px; margin: auto; border: 0; border-radius: 50%; background: transparent; color: var(--ink); }
+    .day:hover:not(:disabled) { background: #e5f4fb; color: var(--blue); }
+    .day:disabled { color: #cbd0d5; cursor: not-allowed; }
+    .day.selected { background: var(--ink); color: #fff; }
+    .day.off { text-decoration: line-through; color: #e4a0a0; }
+    .time-panel h3 { margin: 0; font: 700 24px var(--display); }
+    .time-panel p { margin: 5px 0 14px; color: var(--muted); font-size: 11px; }
+    .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .time-slot { min-height: 39px; border: 1px solid #dce1e5; border-radius: 8px; background: #fff; color: var(--ink); font-size: 11px; }
+    .time-slot:hover, .time-slot.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .schedule-warning { min-height: 20px; margin-top: 10px; color: #c43e49; font-size: 11px; }
+    .schedule-note { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+    .confirmation { width: min(690px, 100%); margin: 0 auto; }
+    .confirm-title { margin: 0 0 19px; text-align: center; font: 700 31px var(--display); text-transform: uppercase; }
+    .confirm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .confirm-card { overflow: hidden; border: 1px solid #dce4ec; border-radius: 10px; background: #fff; }
+    .confirm-card h3 { margin: 0; padding: 11px 14px; background: #d7edff; font: 700 17px var(--display); }
+    .confirm-card p { margin: 0; padding: 13px; color: #657185; font-size: 11px; line-height: 1.7; }
+    .confirm-card strong { color: var(--ink); }
+    .confirm-card.details { grid-column: 1 / -1; }
+    .confirm-row { display: flex; justify-content: space-between; gap: 18px; padding: 13px 15px; border-bottom: 1px solid #eceff1; color: #536277; font-size: 11px; }
+    .confirm-row:last-child { border-bottom: 0; }
+    .confirm-row strong { text-align: right; }
+    .success { width: min(690px, 100%); margin: 0 auto; overflow: hidden; border: 1px solid #e0e5e8; border-radius: 13px; background: #fff; }
+    .success-head { padding: 23px 20px; border-bottom: 1px solid #dce1e5; }
+    .success-head h2 { margin: 0; font: 700 36px/.95 var(--display); }
+    .success-head p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .success-row { display: flex; justify-content: space-between; gap: 20px; padding: 16px 19px; border-bottom: 1px solid #e3e7ea; font-size: 12px; }
+    .success-row span:first-child { font-weight: 700; }
+    .success-row span:last-child { color: #697587; text-align: right; }
+    .success-actions { display: flex; justify-content: space-between; gap: 12px; padding: 17px; }
+    .service-modal, .terms-modal { width: min(760px, calc(100% - 28px)); max-height: 88vh; overflow-y: auto; padding: 0; border: 0; border-radius: 14px; color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.25); }
+    .service-modal::backdrop, .terms-modal::backdrop { background: rgba(22,31,43,.76); }
+    .dialog-body { padding: 24px 28px; }
+    .dialog-head { display: flex; justify-content: space-between; gap: 18px; align-items: start; }
+    .dialog-head h2 { margin: 0; font: 700 27px var(--display); }
+    .dialog-head p { margin: 8px 0 0; color: var(--blue); font-size: 12px; font-weight: 700; }
+    .close-dialog { border: 0; background: transparent; color: var(--muted); font-size: 23px; }
+    .dialog-banner { height: 130px; margin: 18px 0; display: grid; place-items: center; border: 1px solid #dce1e5; border-radius: 9px; background: repeating-linear-gradient(135deg, #eef5f7 0 18px, #dcecf2 19px 21px); color: var(--blue); font-size: 58px; }
+    .dialog-body h3 { margin: 17px 0 7px; font: 700 18px var(--display); text-transform: uppercase; }
+    .dialog-body > p { margin: 0; color: #58677b; font-size: 12px; line-height: 1.7; }
+    .included { display: flex; flex-wrap: wrap; gap: 9px 15px; margin-top: 10px; color: #536277; font-size: 11px; }
+    .terms-list { margin: 16px 0 0; padding-left: 25px; color: #536277; font-size: 12px; line-height: 1.8; }
+    .dialog-actions { display: flex; justify-content: end; gap: 10px; margin-top: 21px; padding-top: 15px; border-top: 1px solid #e5e8eb; }
+    .notice { margin: 14px 0 0; color: var(--muted); text-align: center; font-size: 10px; line-height: 1.6; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 270px minmax(0, 1fr); }
+      .store-grid { grid-template-columns: repeat(2, 1fr); }
+      .store-card:last-child { grid-column: 1 / -1; }
+      .store-card:last-child .store-image { height: 130px; }
+    }
+    @media (max-width: 700px) {
+      .topbar { height: 65px; padding: 0 13px; }
+      .top-link { padding: 9px; font-size: 9px; }
+      .layout { display: block; min-height: calc(100vh - 65px); }
+      .sidebar { position: static; height: auto; padding: 12px 0 0; border-right: 0; }
+      .side-top { padding: 0 16px 11px; }
+      .back-link { width: 34px; height: 34px; margin-bottom: 8px; }
+      .side-top h1 { display: inline-block; margin-left: 9px; font-size: 23px; vertical-align: middle; }
+      .mode-label { margin-left: 9px; }
+      .steps { display: flex; overflow-x: auto; padding: 7px 9px; }
+      .step { min-width: 150px; min-height: 55px; padding: 7px 10px; border-left: 0; border-bottom: 3px solid transparent; }
+      .step.active { border-left: 0; border-bottom-color: var(--blue); }
+      .step-icon { width: 18px; font-size: 16px; }
+      .step-name { font-size: 10px; }
+      .step-detail { display: none; }
+      .side-summary { display: none; }
+      .main { padding: 21px 14px 40px; }
+      .store-grid { grid-template-columns: 1fr; }
+      .store-card:last-child { grid-column: auto; }
+      .store-card:last-child .store-image { height: 170px; }
+      .artist-grid { grid-template-columns: repeat(2, 1fr); }
+      .artist-photo { height: 140px; }
+      .calendar-layout { grid-template-columns: 1fr; gap: 20px; }
+      .service-card { grid-template-columns: 105px 1fr; min-height: 160px; }
+      .service-info { padding: 13px; }
+      .service-info h3 { font-size: 20px; }
+      .service-info p { font-size: 10px; }
+      .confirm-cards { grid-template-columns: 1fr; }
+      .confirm-card.details { grid-column: auto; }
+      .success-actions { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .brand { font-size: 12px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .top-links { gap: 5px; }
+      .top-link { padding: 8px 7px; font-size: 8px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .artist-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .artist-card { padding: 8px; }
+      .artist-photo { height: 115px; }
+      .artist-tools { flex-direction: column; }
+      .artist-tools select { width: 100%; height: 40px; }
+      .service-card { grid-template-columns: 82px 1fr; }
+      .service-art { font-size: 35px; }
+      .service-meta { align-items: start; flex-direction: column; }
+      .service-meta button { width: 100%; }
+      .time-grid { grid-template-columns: repeat(3, 1fr); }
+      .dialog-body { padding: 19px; }
+      .actions .btn { padding-inline: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Kembali ke Rabsky">
+      <span class="brand-mark">R</span><span class="brand-word"><span>RABSKY</span><small>BARBERSHOP</small></span>
+    </a>
+    <div class="top-links">
+      <a class="top-link" href="index.html">Beranda ↗</a>
+      <a class="top-link" href="login.html?next=admin">Login admin ↗</a>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-top">
+        <a class="back-link" id="back-link" href="index.html" aria-label="Kembali">‹</a>
+        <h1>Booking Rabsky</h1>
+        <div class="mode-label" id="mode-label">Normal booking</div>
+      </div>
+      <ol class="steps" id="step-list"></ol>
+      <div class="side-summary" id="side-summary"></div>
+    </aside>
+    <main class="main">
+      <div class="main-inner" id="stage-content"></div>
+    </main>
+  </div>
+
+  <dialog class="service-modal" id="service-modal">
+    <div class="dialog-body" id="service-dialog-content"></div>
+  </dialog>
+  <dialog class="terms-modal" id="terms-modal">
+    <div class="dialog-body">
+      <div class="dialog-head"><h2>Syarat & Ketentuan</h2><button class="close-dialog" type="button" data-close-terms aria-label="Tutup">×</button></div>
+      <ol class="terms-list">
+        <li>Booking dianggap diajukan setelah kamu menyetujui syarat dan melihat kode booking.</li>
+        <li>Silakan datang sesuai jadwal; hubungi Rabsky jika perlu mengubah atau membatalkan booking.</li>
+        <li>Harga yang ditampilkan adalah harga dasar dan dapat berubah setelah konsultasi layanan.</li>
+        <li>Mohon datang tepat waktu. Ketersediaan layanan mengikuti konfirmasi barber Rabsky.</li>
+      </ol>
+      <div class="dialog-actions">
+        <button class="btn secondary" type="button" data-close-terms>Kembali</button>
+        <button class="btn" type="button" id="agree-terms">Saya setuju & konfirmasi booking</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const DEFAULT_SERVICES = [
+      { id: "haircut", name: "Haircut", price: 85000, duration: 45, description: "Potongan personal dengan konsultasi gaya, hair wash, dan styling akhir.", includes: ["Konsultasi", "Hair cut", "Hair wash", "Blow dry", "Styling"], active: true },
+      { id: "cut-shave", name: "Haircut & Shave", price: 125000, duration: 60, description: "Potong rambut pilihanmu dilengkapi hot towel dan cukur presisi.", includes: ["Konsultasi", "Hair cut", "Hot towel", "Shave", "Styling"], active: true },
+      { id: "beard", name: "Beard Trim", price: 55000, duration: 25, description: "Rapikan dan bentuk janggut dengan detail bersih dan natural.", includes: ["Konsultasi", "Beard trim", "Hot towel"], active: true }
+    ];
+    const DEFAULT_STORES = [
+      { id: "panglima-polim", name: "Rabsky Panglima Polim", area: "Jakarta Selatan", address: "Jl. Panglima Polim No. 24, Jakarta Selatan", active: true },
+      { id: "kemang", name: "Rabsky Kemang", area: "Jakarta Selatan", address: "Area Kemang, Jakarta Selatan · lokasi demo", active: true },
+      { id: "bekasi", name: "Rabsky Bekasi", area: "Bekasi", address: "Area Bekasi · lokasi demo", active: true }
+    ];
+    const DEFAULT_ARTISTS = [
+      { id: "rabsky", name: "Rabsky", rating: "5.0", subtitle: "Senior barber", active: true },
+      { id: "dika", name: "Dika", rating: "4.9", subtitle: "Classic & fade", active: true },
+      { id: "arga", name: "Arga", rating: "4.9", subtitle: "Modern styles", active: true }
+    ];
+    function loadCatalog(key, defaults) {
+      const saved = localStorage.getItem(key);
+      return (saved === null ? defaults : JSON.parse(saved)).filter((item) => item.active !== false);
+    }
+    const SERVICES = loadCatalog("rabsky-services", DEFAULT_SERVICES);
+    const STORES = loadCatalog("rabsky-stores", DEFAULT_STORES);
+    const ARTISTS = loadCatalog("rabsky-artists", DEFAULT_ARTISTS);
+    const STEPS = [
+      { id: "customer", name: "Fill Customer Form", icon: "♙" },
+      { id: "store", name: "Choose Store", icon: "⌖" },
+      { id: "service", name: "Choose Service", icon: "✂" },
+      { id: "artist", name: "Choose Hair Artist", icon: "⌕" },
+      { id: "schedule", name: "Choose Schedule", icon: "▦" },
+      { id: "confirm", name: "Booking Confirmation", icon: "▤" }
+    ];
+    const isQuick = new URLSearchParams(location.search).get("mode") === "quick";
+    const session = JSON.parse(localStorage.getItem("rabsky-session") || "null");
+    if (!session || session.role !== "customer") {
+      location.replace(`login.html?next=booking&mode=${isQuick ? "quick" : "normal"}`);
+    }
+    const activeSteps = isQuick ? STEPS.filter((step) => step.id !== "artist") : STEPS;
+    const state = { stage: "customer", customer: null, store: null, service: null, artist: null, date: null, time: null, month: new Date(new Date().getFullYear(), new Date().getMonth(), 1) };
+    const stageContent = document.querySelector("#stage-content");
+    const stepList = document.querySelector("#step-list");
+    const sideSummary = document.querySelector("#side-summary");
+    const serviceModal = document.querySelector("#service-modal");
+    const termsModal = document.querySelector("#terms-modal");
+    const currency = new Intl.NumberFormat("id-ID");
+    let activeArtistSearch = "";
+    let activeArtistSort = "default";
+
+    document.querySelector("#mode-label").textContent = isQuick ? "Quick booking" : "Normal booking";
+    document.querySelector("#back-link").addEventListener("click", (event) => {
+      if (state.stage === "customer") return;
+      event.preventDefault();
+      const currentIndex = activeSteps.findIndex((step) => step.id === state.stage);
+      state.stage = activeSteps[Math.max(0, currentIndex - 1)].id;
+      render();
+    });
+
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function price(value) { return `Rp ${currency.format(value)}`; }
+    function selectedService() { return SERVICES.find((service) => service.id === state.service); }
+    function selectedStore() { return STORES.find((store) => store.id === state.store); }
+    function selectedArtist() { return ARTISTS.find((artist) => artist.id === state.artist); }
+
+    function clockMinutes(value) {
+      const match = String(value || "").replace(".", ":").match(/^(\d{1,2}):(\d{2})$/);
+      if (!match) return null;
+      const hours = Number(match[1]);
+      const minutes = Number(match[2]);
+      return hours <= 23 && minutes <= 59 ? hours * 60 + minutes : null;
+    }
+
+    function availableArtist(time) {
+      const store = selectedStore();
+      const service = selectedService();
+      const start = clockMinutes(time);
+      const duration = Number(service && service.duration);
+      if (!store || !service || start === null || !Number.isFinite(duration) || duration <= 0) return null;
+      const end = start + duration;
+      const candidates = isQuick ? ARTISTS : [selectedArtist()].filter(Boolean);
+      const bookings = JSON.parse(localStorage.getItem("rabsky-bookings") || "[]");
+      return candidates.find((artist) => !bookings.some((booking) => {
+        const status = String(booking.status || "Upcoming").toLowerCase();
+        if (status === "cancelled" || status === "canceled" || booking.date !== state.date || booking.store !== store.name) return false;
+        const bookedArtist = String(booking.barber || "").replace(/\s*\(auto-match\)$/i, "").trim();
+        if (bookedArtist !== artist.name) return false;
+        const bookedStart = clockMinutes(booking.time);
+        if (bookedStart === null) return false;
+        const bookedService = SERVICES.find((item) => item.name === booking.service);
+        const savedDuration = Number(booking.duration);
+        const bookedDuration = Number.isFinite(savedDuration) && savedDuration > 0 ? savedDuration : (bookedService ? bookedService.duration : 60);
+        return start < bookedStart + bookedDuration && bookedStart < end;
+      })) || null;
+    }
+
+    function renderSidebar() {
+      const currentIndex = activeSteps.findIndex((step) => step.id === state.stage);
+      stepList.replaceChildren();
+      activeSteps.forEach((step, index) => {
+        const item = document.createElement("li");
+        item.className = `step${step.id === state.stage ? " active" : ""}${index < currentIndex ? " done" : ""}`;
+        const icon = document.createElement("span");
+        icon.className = "step-icon";
+        icon.textContent = step.icon;
+        const label = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "step-name";
+        name.textContent = step.name;
+        const detail = document.createElement("div");
+        detail.className = "step-detail";
+        const chosen = step.id === "customer" && state.customer ? `${state.customer.name} · ${state.customer.phone}`
+          : step.id === "store" && selectedStore() ? selectedStore().name
+          : step.id === "service" && selectedService() ? `${selectedService().name} (${selectedService().duration} menit)`
+          : step.id === "artist" && selectedArtist() ? selectedArtist().name
+          : step.id === "schedule" && state.date && state.time ? `${state.date} · ${state.time}`
+          : "";
+        detail.textContent = chosen;
+        label.append(name, detail);
+        item.append(icon, label);
+        stepList.append(item);
+      });
+
+      const service = selectedService();
+      const store = selectedStore();
+      const artist = selectedArtist();
+      sideSummary.innerHTML = `<h2>Ringkasan pilihan</h2>
+        <div class="summary-line"><span>Customer</span><strong>${state.customer ? escapeHtml(state.customer.name) : "Belum diisi"}</strong></div>
+        <div class="summary-line"><span>Store</span><strong>${store ? escapeHtml(store.name) : "Belum dipilih"}</strong></div>
+        <div class="summary-line"><span>Service</span><strong>${service ? escapeHtml(service.name) : "Belum dipilih"}</strong></div>
+        <div class="summary-line"><span>Barber</span><strong>${isQuick ? "Auto-match" : artist ? escapeHtml(artist.name) : "Belum dipilih"}</strong></div>`;
+    }
+
+    function heading(title, description, index) {
+      return `<div class="step-count">Langkah ${index + 1} dari ${activeSteps.length}</div>
+        <div class="stage-heading"><h2>${title}</h2><p>${description}</p></div>`;
+    }
+
+    function renderCustomer() {
+      stageContent.innerHTML = `${heading("Fill Customer Form", "Isi data kamu untuk membuat reservasi booking.", 0)}
+        <form class="panel" id="customer-form">
+          <div class="form-grid">
+            <div class="field full"><label for="customer-name">Full Name</label><input id="customer-name" name="name" type="text" placeholder="Nama lengkap" autocomplete="name" required value="${escapeHtml(state.customer ? state.customer.name : session.name)}"></div>
+            <div class="field full"><label for="customer-phone">Phone Number</label><input id="customer-phone" name="phone" type="tel" placeholder="+62 8xx xxxx xxxx" autocomplete="tel" required value="${escapeHtml(state.customer ? state.customer.phone : "")}"></div>
+            <div class="field full"><span class="field-label">Gender</span><div class="gender-options">
+              <label><input type="radio" name="gender" value="Male" ${!state.customer || state.customer.gender === "Male" ? "checked" : ""} required> Male</label>
+              <label><input type="radio" name="gender" value="Female" ${state.customer && state.customer.gender === "Female" ? "checked" : ""}> Female</label>
+              <label><input type="radio" name="gender" value="Prefer not to say" ${state.customer && state.customer.gender === "Prefer not to say" ? "checked" : ""}> Prefer not to say</label>
+            </div></div>
+          </div>
+          <div class="actions"><span></span><button class="btn" type="submit">Next <span aria-hidden="true">→</span></button></div>
+        </form>`;
+      document.querySelector("#customer-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!event.currentTarget.reportValidity()) return;
+        const data = new FormData(event.currentTarget);
+        state.customer = { name: data.get("name").trim(), phone: data.get("phone").trim(), gender: data.get("gender") };
+        state.stage = "store";
+        render();
+      });
+    }
+
+    function renderStores() {
+      stageContent.innerHTML = `${heading("Choose Store", "Pilih lokasi Rabsky untuk layananmu.", 1)}
+        <div class="store-grid">${STORES.map((store, index) => `<article class="store-card${state.store === store.id ? " selected" : ""}">
+          <div class="store-image" aria-hidden="true">${["⌂", "✦", "▦"][index % 3]}</div>
+          <div class="store-info"><h3>${escapeHtml(store.name)}</h3><p>${escapeHtml(store.address)}</p>
+            <button type="button" class="btn${state.store === store.id ? "" : " secondary"}" data-store="${store.id}">${state.store === store.id ? "Selected ✓" : "Choose store"}</button></div>
+        </article>`).join("")}</div>
+        <div class="actions"><button type="button" class="btn secondary" data-back>← Back</button><button type="button" class="btn" id="next-stage" ${state.store ? "" : "disabled"}>Next →</button></div>
+        <p class="notice">Cabang selain Panglima Polim merupakan contoh lokasi demo.</p>`;
+      stageContent.querySelectorAll("[data-store]").forEach((button) => button.addEventListener("click", () => {
+        state.store = button.dataset.store;
+        renderStores();
+        renderSidebar();
+      }));
+      stageContent.querySelector("[data-back]").addEventListener("click", () => goTo("customer"));
+      stageContent.querySelector("#next-stage").addEventListener("click", () => goTo("service"));
+    }
+
+    function renderServices() {
+      stageContent.innerHTML = `${heading("Choose Service", "Pilih layanan yang kamu inginkan.", 2)}
+        <div class="service-list">${SERVICES.map((service, index) => `<article class="service-card">
+          <div class="service-art" aria-hidden="true">${["✂", "♨", "◉"][index % 3]}</div>
+          <div class="service-info"><h3>${escapeHtml(service.name)}</h3><p>${escapeHtml(service.description)} Harga mulai dari ${price(service.price)}.</p>
+            <div class="service-meta"><span>${price(service.price)} <small>${service.duration} menit</small></span>
+              <div><button type="button" class="btn secondary" data-info="${service.id}">Detail</button>
+              <button type="button" class="btn" data-select-service="${service.id}">${state.service === service.id ? "Dipilih ✓" : "Pilih"}</button></div>
+            </div></div>
+        </article>`).join("")}</div>
+        <div class="actions"><button type="button" class="btn secondary" data-back>← Back</button><button type="button" class="btn" id="next-stage" ${state.service ? "" : "disabled"}>Next →</button></div>`;
+      stageContent.querySelectorAll("[data-info]").forEach((button) => button.addEventListener("click", () => openServiceDetails(button.dataset.info)));
+      stageContent.querySelectorAll("[data-select-service]").forEach((button) => button.addEventListener("click", () => {
+        state.service = button.dataset.selectService;
+        renderServices();
+        renderSidebar();
+      }));
+      stageContent.querySelector("[data-back]").addEventListener("click", () => goTo("store"));
+      stageContent.querySelector("#next-stage").addEventListener("click", () => goTo(isQuick ? "schedule" : "artist"));
+    }
+
+    function openServiceDetails(serviceId) {
+      const service = SERVICES.find((item) => item.id === serviceId);
+      const content = document.querySelector("#service-dialog-content");
+      content.innerHTML = `<div class="dialog-head"><div><h2>${escapeHtml(service.name)}</h2><p>${service.duration} minutes · Start from ${price(service.price)}</p></div><button class="close-dialog" type="button" aria-label="Tutup">×</button></div>
+        <div class="dialog-banner" aria-hidden="true">✂</div><h3>Service info</h3><p>${escapeHtml(service.description)}</p>
+        <h3>What you'll get</h3><div class="included">${service.includes.map((item) => `<span>✓ &nbsp;${escapeHtml(item)}</span>`).join("")}</div>
+        <div class="dialog-actions"><button type="button" class="btn secondary close-dialog">Close</button><button type="button" class="btn" id="choose-from-dialog">Choose service</button></div>`;
+      content.querySelectorAll(".close-dialog").forEach((button) => button.addEventListener("click", () => serviceModal.close()));
+      content.querySelector("#choose-from-dialog").addEventListener("click", () => {
+        state.service = serviceId;
+        serviceModal.close();
+        renderServices();
+        renderSidebar();
+      });
+      serviceModal.showModal();
+    }
+
+    function renderArtists() {
+      let artists = ARTISTS.filter((artist) => artist.name.toLowerCase().includes(activeArtistSearch));
+      if (activeArtistSort === "az") artists = artists.slice().sort((a, b) => a.name.localeCompare(b.name));
+      if (activeArtistSort === "rating") artists = artists.slice().sort((a, b) => Number(b.rating) - Number(a.rating));
+      stageContent.innerHTML = `${heading("Available Hair Artists", "Pilih barber untuk menangani layananmu.", 3)}
+        <div class="artist-tools"><input id="artist-search" type="search" placeholder="Cari barber..." value="${escapeHtml(activeArtistSearch)}"><select id="artist-sort" aria-label="Urutkan barber">
+          <option value="default" ${activeArtistSort === "default" ? "selected" : ""}>Urutan default</option><option value="az" ${activeArtistSort === "az" ? "selected" : ""}>Nama A–Z</option><option value="rating" ${activeArtistSort === "rating" ? "selected" : ""}>Rating tertinggi</option>
+        </select></div>
+        <div class="artist-grid">${artists.map((artist) => `<article class="artist-card${state.artist === artist.id ? " selected" : ""}" data-artist="${artist.id}" tabindex="0" role="button" aria-pressed="${state.artist === artist.id}">
+          <div class="artist-photo">${escapeHtml(artist.name.slice(0, 1))}</div><div class="artist-tags"><span>★ ${artist.rating}</span><span>${price(selectedService().price)}</span></div>
+          <h3>${escapeHtml(artist.name)}</h3><p>${escapeHtml(artist.subtitle)}</p>
+        </article>`).join("") || '<p class="notice">Barber tidak ditemukan.</p>'}</div>
+        <div class="actions"><button type="button" class="btn secondary" data-back>← Back</button><button type="button" class="btn" id="next-stage" ${state.artist ? "" : "disabled"}>Pilih jadwal →</button></div>`;
+      stageContent.querySelector("#artist-search").addEventListener("input", (event) => {
+        activeArtistSearch = event.target.value.trim().toLowerCase();
+        renderArtists();
+        const search = stageContent.querySelector("#artist-search");
+        search.focus();
+        search.setSelectionRange(search.value.length, search.value.length);
+      });
+      stageContent.querySelector("#artist-sort").addEventListener("change", (event) => {
+        activeArtistSort = event.target.value;
+        renderArtists();
+      });
+      stageContent.querySelectorAll("[data-artist]").forEach((card) => {
+        const selectArtist = () => { state.artist = card.dataset.artist; renderArtists(); renderSidebar(); };
+        card.addEventListener("click", selectArtist);
+        card.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectArtist(); } });
+      });
+      stageContent.querySelector("[data-back]").addEventListener("click", () => goTo("service"));
+      stageContent.querySelector("#next-stage").addEventListener("click", () => goTo("schedule"));
+    }
+
+    function renderSchedule() {
+      const monthName = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(state.month);
+      const firstDay = new Date(state.month.getFullYear(), state.month.getMonth(), 1);
+      const dayCount = new Date(state.month.getFullYear(), state.month.getMonth() + 1, 0).getDate();
+      const offset = (firstDay.getDay() + 6) % 7;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const cells = Array.from({ length: offset }, () => '<span class="day"></span>');
+      for (let day = 1; day <= dayCount; day += 1) {
+        const date = new Date(state.month.getFullYear(), state.month.getMonth(), day);
+        const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const isPast = date < today;
+        const isOff = date.getDay() === 0;
+        const classes = ["day", state.date === iso ? "selected" : "", isOff ? "off" : ""].filter(Boolean).join(" ");
+        cells.push(`<button type="button" class="${classes}" data-date="${iso}" ${isPast || isOff ? "disabled" : ""}>${day}</button>`);
+      }
+      const settings = JSON.parse(localStorage.getItem("rabsky-settings") || "{}");
+      const openTime = settings.openTime || "10:00";
+      const closeTime = settings.closeTime || "21:00";
+      const openingMinutes = Number(openTime.slice(0, 2)) * 60 + Number(openTime.slice(3, 5));
+      const closingMinutes = Number(closeTime.slice(0, 2)) * 60 + Number(closeTime.slice(3, 5));
+      const times = [];
+      for (let minutes = openingMinutes; minutes + selectedService().duration <= closingMinutes; minutes += 60) {
+        const time = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+        times.push({ time, artist: availableArtist(time) });
+      }
+      if (state.time && !availableArtist(state.time)) state.time = null;
+      const artist = isQuick ? "barber yang tersedia" : selectedArtist().name;
+      const hasAvailableTime = times.some((slot) => slot.artist);
+      stageContent.innerHTML = `${heading("Pick Schedule", `Pilih tanggal dan waktu untuk ${escapeHtml(artist)}.`, 4)}
+        <p class="schedule-note">Jam operasional ${escapeHtml(openTime)}–${escapeHtml(closeTime)}${settings.phone ? ` · Bantuan: ${escapeHtml(settings.phone)}` : ""}</p>
+        <section class="panel">
+          <div class="calendar-layout"><div class="calendar"><div class="calendar-head">
+            <button class="month-nav" id="prev-month" type="button" aria-label="Bulan sebelumnya">‹</button><strong>${monthName}</strong><button class="month-nav" id="next-month" type="button" aria-label="Bulan berikutnya">›</button>
+          </div><div class="calendar-grid">${["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((day) => `<span class="weekday">${day}</span>`).join("")}${cells.join("")}</div></div>
+          <div class="time-panel"><h3>Choose Time</h3><p>Durasi layanan: ${selectedService().duration} menit</p><div class="time-grid">${times.map(({ time, artist: available }) => `<button type="button" class="time-slot${state.time === time ? " selected" : ""}" data-time="${time}" ${available ? "" : "disabled"}>${time}${available ? "" : " · penuh"}</button>`).join("") || '<p class="notice">Tidak ada slot yang sesuai dengan durasi layanan dan jam operasional toko.</p>'}</div>${state.date && times.length && !hasAvailableTime ? '<p class="notice">Tidak ada barber yang tersedia pada tanggal ini.</p>' : ""}<div class="schedule-warning" id="schedule-warning"></div></div></div>
+          <div class="actions"><button type="button" class="btn secondary" data-back>← Back</button><button type="button" class="btn" id="next-stage" ${state.date && state.time ? "" : "disabled"}>Booking confirmation →</button></div>
+        </section>`;
+      stageContent.querySelector("#prev-month").addEventListener("click", () => changeMonth(-1));
+      stageContent.querySelector("#next-month").addEventListener("click", () => changeMonth(1));
+      stageContent.querySelectorAll("[data-date]").forEach((button) => button.addEventListener("click", () => {
+        state.date = button.dataset.date;
+        state.time = null;
+        renderSchedule();
+        renderSidebar();
+      }));
+      stageContent.querySelectorAll("[data-time]").forEach((button) => button.addEventListener("click", () => {
+        state.time = button.dataset.time;
+        renderSchedule();
+        renderSidebar();
+      }));
+      stageContent.querySelector("[data-back]").addEventListener("click", () => goTo(isQuick ? "service" : "artist"));
+      stageContent.querySelector("#next-stage").addEventListener("click", () => goTo("confirm"));
+    }
+
+    function changeMonth(direction) {
+      const next = new Date(state.month.getFullYear(), state.month.getMonth() + direction, 1);
+      const firstAllowed = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      if (next < firstAllowed) return;
+      state.month = next;
+      state.date = null;
+      state.time = null;
+      renderSchedule();
+      renderSidebar();
+    }
+
+    function renderConfirmation() {
+      const service = selectedService();
+      const store = selectedStore();
+      const assignedArtist = availableArtist(state.time) || selectedArtist();
+      const barber = assignedArtist ? `${assignedArtist.name}${isQuick ? " (auto-match)" : ""}` : "Barber belum tersedia";
+      stageContent.innerHTML = `${heading("Booking Confirmation", "Periksa kembali detail booking kamu sebelum dikonfirmasi.", activeSteps.findIndex((step) => step.id === "confirm"))}
+        <section class="confirmation"><h2 class="confirm-title">Booking confirmation</h2>
+          <div class="confirm-cards">
+            <article class="confirm-card"><h3>♙ &nbsp;Customer</h3><p><strong>${escapeHtml(state.customer.name)}</strong><br>+${escapeHtml(state.customer.phone)}<br>${escapeHtml(state.customer.gender)}</p></article>
+            <article class="confirm-card"><h3>✂ &nbsp;Hair Artist</h3><p><strong>${escapeHtml(barber)}</strong><br>${escapeHtml(store.name)}</p></article>
+            <article class="confirm-card details"><h3>▤ &nbsp;Booking Details</h3>
+              <div class="confirm-row"><span>Date & Time</span><strong>${escapeHtml(state.date)} · ${escapeHtml(state.time)}</strong></div>
+              <div class="confirm-row"><span>Store</span><strong>${escapeHtml(store.name)}</strong></div>
+              <div class="confirm-row"><span>Service</span><strong>${escapeHtml(service.name)} · ${price(service.price)} · ${service.duration} menit</strong></div>
+              <div class="confirm-row"><span>Barber</span><strong>${escapeHtml(barber)}</strong></div>
+            </article>
+          </div>
+          <p class="notice">Harga yang tertera adalah harga dasar dan dapat disesuaikan setelah konsultasi layanan.</p>
+          <div class="actions"><button type="button" class="btn secondary" data-back>← Ubah pilihan</button><button type="button" class="btn" id="open-terms">Setuju & submit booking →</button></div>
+        </section>`;
+      stageContent.querySelector("[data-back]").addEventListener("click", () => goTo("schedule"));
+      stageContent.querySelector("#open-terms").addEventListener("click", () => termsModal.showModal());
+    }
+
+    function saveBooking() {
+      const service = selectedService();
+      const store = selectedStore();
+      const assignedArtist = availableArtist(state.time);
+      if (!assignedArtist) {
+        state.time = null;
+        termsModal.close();
+        state.stage = "schedule";
+        render();
+        document.querySelector("#schedule-warning").textContent = "Jadwal baru saja terisi. Silakan pilih waktu lain.";
+        return;
+      }
+      const barber = `${assignedArtist.name}${isQuick ? " (auto-match)" : ""}`;
+      const code = `R${Date.now().toString().slice(-9)}-${store.id.slice(0, 3).toUpperCase()}`;
+      const booking = {
+        code,
+        name: state.customer.name,
+        email: session.email,
+        phone: state.customer.phone,
+        gender: state.customer.gender,
+        store: store.name,
+        barber,
+        service: service.name,
+        price: service.price,
+        duration: service.duration,
+        date: state.date,
+        time: state.time,
+        status: "Upcoming",
+        createdAt: new Date().toISOString()
+      };
+      const bookings = JSON.parse(localStorage.getItem("rabsky-bookings") || "[]");
+      bookings.push(booking);
+      localStorage.setItem("rabsky-bookings", JSON.stringify(bookings));
+      state.booking = booking;
+      termsModal.close();
+      state.stage = "success";
+      render();
+    }
+
+    function renderSuccess() {
+      const booking = state.booking;
+      stageContent.innerHTML = `<section class="success">
+        <div class="success-head"><h2>Booking Success!</h2><p>Booking kamu berhasil dicatat. Simpan kode booking untuk referensi.</p></div>
+        <div class="success-row"><span>Booking Code</span><span>${escapeHtml(booking.code)}</span></div>
+        <div class="success-row"><span>Status</span><span><span class="status">Upcoming</span></span></div>
+        <div class="success-row"><span>Date</span><span>${escapeHtml(booking.date)} · ${escapeHtml(booking.time)}</span></div>
+        <div class="success-row"><span>Customer</span><span>${escapeHtml(booking.name)}<br>+${escapeHtml(booking.phone)}</span></div>
+        <div class="success-row"><span>Store</span><span>${escapeHtml(booking.store)}</span></div>
+        <div class="success-row"><span>Hair Artist</span><span>${escapeHtml(booking.barber)}</span></div>
+        <div class="success-row"><span>Service</span><span>${escapeHtml(booking.service)}<br>${price(booking.price)}</span></div>
+        <div class="success-actions"><a class="btn secondary" href="customer.html">Kembali ke beranda</a><button type="button" class="btn" id="another-service">Book another service</button></div>
+      </section>`;
+      document.querySelector("#another-service").addEventListener("click", () => {
+        state.service = null;
+        state.artist = null;
+        state.date = null;
+        state.time = null;
+        state.stage = "service";
+        render();
+      });
+    }
+
+    function goTo(stage) {
+      state.stage = stage;
+      render();
+    }
+
+    function render() {
+      renderSidebar();
+      if (state.stage === "customer") renderCustomer();
+      else if (state.stage === "store") renderStores();
+      else if (state.stage === "service") renderServices();
+      else if (state.stage === "artist") renderArtists();
+      else if (state.stage === "schedule") renderSchedule();
+      else if (state.stage === "confirm") renderConfirmation();
+      else renderSuccess();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-close-terms]").forEach((button) => button.addEventListener("click", () => termsModal.close()));
+    document.querySelector("#agree-terms").addEventListener("click", saveBooking);
+    serviceModal.addEventListener("click", (event) => { if (event.target === serviceModal) serviceModal.close(); });
+    termsModal.addEventListener("click", (event) => { if (event.target === termsModal) termsModal.close(); });
+    render();
+  </script>
+</body>
+</html>

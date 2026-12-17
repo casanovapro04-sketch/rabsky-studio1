@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Booking_Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1b2b42;
+      --paper: #f3f6fb;
+      --muted: #68778f;
+      --line: #e3eaf2;
+      --accent: #2874e8;
+      --accent-soft: #eaf2ff;
+      --sans: "DM Sans", Arial, sans-serif;
+      --display: "Barlow Condensed", Impact, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .top { min-height: 72px; padding: 0 max(22px, calc((100% - 1120px)/2)); display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1px solid var(--line); background: #fff; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+    .mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px 11px 11px 3px; background: var(--ink); color: #e7b28b; font: 800 23px var(--display); }
+    .actions { display: flex; align-items: center; gap: 9px; }
+    .button { min-height: 40px; padding: 0 15px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 700; transition: border-color .18s, color .18s, background .18s; }
+    .button:hover { border-color: var(--accent); color: #9c633c; }
+    .button:focus-visible, .option a:focus-visible { outline: 3px solid rgba(197,138,91,.38); outline-offset: 3px; }
+    main { width: min(1120px, calc(100% - 40px)); margin: 38px auto 56px; }
+    .welcome { position: relative; min-height: 176px; margin-bottom: 20px; padding: 30px 34px; display: flex; align-items: center; overflow: hidden; border-radius: 18px; background: var(--ink); color: #fff; }
+    .welcome::after { content: ""; position: absolute; width: 300px; height: 300px; right: -44px; top: -118px; border: 1px solid rgba(231,178,139,.24); border-radius: 50%; box-shadow: 0 0 0 28px rgba(231,178,139,.035), 0 0 0 58px rgba(231,178,139,.025); }
+    .welcome > div { position: relative; z-index: 1; }
+    .eyebrow { color: #e7b28b; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 8px 0 0; font: 700 clamp(36px, 5vw, 48px)/.98 var(--display); }
+    .welcome p { margin: 8px 0 0; color: #c1c8c8; font-size: 12px; }
+    .booking-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .option { position: relative; min-height: 186px; padding: 27px 28px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(25,37,43,.025); transition: transform .18s, box-shadow .18s, border-color .18s; }
+    .option:hover { transform: translateY(-2px); border-color: #d9c2af; box-shadow: 0 12px 26px rgba(25,37,43,.07); }
+    .option::before { content: "01"; position: absolute; top: 24px; right: 26px; color: #e9e9e3; font: 700 30px var(--display); }
+    .option.quick::before { content: "02"; color: #eadfd5; }
+    .option::after { content: ""; position: absolute; width: 140px; height: 140px; top: -77px; right: -70px; border-radius: 50%; background: var(--accent-soft); }
+    .option h2 { position: relative; z-index: 1; margin: 0 0 8px; color: var(--ink); font: 700 31px/1.05 var(--display); }
+    .option p { position: relative; z-index: 1; max-width: 380px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .option a { position: relative; z-index: 1; display: inline-flex; align-items: center; margin-top: 17px; padding: 10px 14px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; transition: background .18s, transform .18s; }
+    .option a:hover { transform: translateY(-1px); background: #34464c; }
+    .option.quick { background: #fffdfa; }
+    .option.quick::after { background: var(--accent-soft); }
+    .option.quick a { background: var(--accent); }
+    .option.quick a:hover { background: #a96d42; }
+    .bookings { margin-top: 20px; padding: 23px 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(25,37,43,.025); }
+    .bookings-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .bookings h2 { margin: 0; color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+    .count { padding: 6px 10px; border-radius: 20px; background: var(--accent-soft); color: #94613e; font-size: 10px; font-weight: 700; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { padding: 13px 14px; border-bottom: 1px solid var(--line); background: #fafaf8; color: #777f7e; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    td { padding: 14px; border-bottom: 1px solid #f0f0ed; color: #4f5b5e; font-size: 11px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fcfcfa; }
+    .status { display: inline-flex; padding: 5px 9px; border: 1px solid #ead8c8; border-radius: 20px; background: #fbf3ec; color: #9a673f; font-size: 9px; font-weight: 700; }
+    .status.confirmed { border-color: #cfe7d9; background: #eff8f2; color: #347654; }
+    .status.completed { border-color: #dfd8ec; background: #f5f2fa; color: #6d5b8c; }
+    .status.cancelled, .status.canceled { border-color: #efd5d0; background: #fbf1ef; color: #a75449; }
+    .empty { margin: 0; padding: 28px 16px; color: var(--muted); text-align: center; font-size: 12px; }
+    .mobile-booking-list { display: none; }
+    .notice { margin-top: 16px; color: #8a9290; text-align: center; font-size: 10px; }
+    @media (max-width: 650px) {
+      .top { min-height: 64px; padding: 0 14px; }
+      .brand { gap: 8px; font-size: 11px; }
+      .mark { width: 34px; height: 34px; font-size: 21px; }
+      .actions { gap: 6px; }
+      .button { min-height: 36px; padding: 0 11px; font-size: 10px; }
+      main { width: calc(100% - 28px); margin: 22px auto 38px; }
+      .welcome { min-height: 150px; margin-bottom: 14px; padding: 24px 22px; border-radius: 15px; }
+      .welcome::after { right: -115px; }
+      h1 { font-size: 39px; }
+      .welcome p { max-width: 240px; overflow-wrap: anywhere; font-size: 11px; }
+      .booking-options { grid-template-columns: 1fr; gap: 11px; }
+      .option { min-height: 158px; padding: 21px; border-radius: 14px; }
+      .option::before { top: 19px; right: 20px; font-size: 25px; }
+      .option h2 { font-size: 28px; }
+      .option p { max-width: 290px; font-size: 11px; }
+      .option a { margin-top: 12px; padding: 9px 12px; font-size: 10px; }
+      .bookings { margin-top: 14px; padding: 17px 14px; border-radius: 14px; }
+      .bookings-head { margin-bottom: 13px; }
+      .bookings h2 { font-size: 16px; }
+      .table-wrap { overflow: visible; border: 0; }
+      .table-wrap table { display: none; }
+      .mobile-booking-list { display: grid; gap: 10px; }
+      .mobile-booking { padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: #fdfdfb; }
+      .mobile-booking-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #edeeea; }
+      .mobile-booking-head strong { display: block; color: var(--ink); font-size: 12px; }
+      .mobile-booking-code { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+      .mobile-booking-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 9px; padding-top: 12px; }
+      .mobile-booking-details span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; }
+      .mobile-booking-details strong { display: block; color: #344247; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+      .notice { padding: 0 8px; line-height: 1.5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <style>
+    :root {
+      --blue: #2874e8;
+      --blue-dark: #1d5fbe;
+      --red: #ef4244;
+      --ink: #1b2b42;
+      --muted: #68778f;
+      --paper: #f3f6fb;
+      --line: #e3eaf2;
+    }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(ellipse at 10% 12%, rgba(255,255,255,.88), transparent 38%), repeating-linear-gradient(135deg, transparent 0 34px, rgba(40,116,232,.035) 35px 37px, transparent 38px 70px);
+    }
+    .topbar { height: 74px; padding: 0 max(22px, calc((100% - 1390px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #fff; box-shadow: 0 4px 18px rgba(34,75,135,.09); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--blue); border-radius: 12px 12px 12px 3px; color: var(--red); font: 800 24px var(--display); transform: rotate(-4deg); }
+    .brand-word span { display: block; color: var(--blue); line-height: .95; }
+    .brand-word small { color: var(--red); font-size: 8px; letter-spacing: .38em; }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .link-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border: 1px solid #d6dce2; border-radius: 9px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; }
+    .link-button:hover { border-color: var(--blue); color: var(--blue); }
+    .link-button:focus-visible, .option a:focus-visible { outline: 3px solid rgba(7,142,194,.35); outline-offset: 3px; }
+    .page { width: min(1390px, calc(100% - 40px)); margin: 30px auto 60px; }
+    .welcome { min-height: 0; margin: 0 4px 20px; padding: 0; display: block; overflow: visible; border-radius: 0; background: transparent; color: var(--ink); }
+    .welcome::after { display: none; }
+    .welcome > div { position: static; }
+    .eyebrow { color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .welcome h1 { margin: 0; font: 700 clamp(32px, 4vw, 46px)/.98 var(--display); letter-spacing: .01em; }
+    .welcome p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .booking-options { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .option { min-height: 228px; padding: 26px 30px; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); isolation: isolate; box-shadow: 0 8px 22px rgba(35,75,130,.07); transition: transform .18s, box-shadow .18s; }
+    .option:hover { transform: translateY(-2px); border-color: #c9d9f0; box-shadow: 0 14px 30px rgba(35,75,130,.12); }
+    .option::before { content: ""; position: absolute; inset: 0 0 0 auto; z-index: 0; width: 42%; border-radius: 0 16px 16px 0; background-position: center; background-size: cover; }
+    .option.normal::before { background-image: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.78) 24%, rgba(255,255,255,.12) 100%), url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85"); }
+    .option.quick::before { content: ""; inset: 0 0 0 auto; background-image: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.76) 24%, rgba(40,116,232,.2) 100%), url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85"); }
+    .option::after { content: none; }
+    .option-content { position: relative; z-index: 1; width: 60%; }
+    .option-tag { display: inline-flex; margin-bottom: 10px; padding: 5px 9px; border: 1px solid #d8e6fb; border-radius: 20px; background: #edf4ff; color: #2868c8; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .option h2 { color: var(--ink); font-size: clamp(29px, 3vw, 36px); line-height: .98; }
+    .option p { max-width: 370px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .option a { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 14px; border: 1px solid var(--blue); border-radius: 8px; background: var(--blue); color: #fff; font-size: 11px; box-shadow: 0 5px 12px rgba(40,116,232,.16); transition: background .18s, transform .18s; }
+    .option a:hover { transform: translateY(-1px); background: var(--blue-dark); }
+    .option-art { position: absolute; top: 50%; right: 8%; z-index: 1; width: 62px; height: 62px; display: grid; place-items: center; transform: translateY(-50%); border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.94); color: var(--blue); font-size: 31px; box-shadow: 0 8px 20px rgba(24,56,100,.2); }
+    .bookings { margin-top: 20px; padding: 22px 24px 18px; border-color: var(--line); border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 10px 28px rgba(35,75,130,.08); }
+    .bookings-head { margin-bottom: 18px; }
+    .bookings h2 { font: 700 34px/.95 var(--display); }
+    .count { background: #eaf2ff; color: #2868c8; }
+    .table-wrap { border-color: #e6e9ed; border-radius: 11px; }
+    th { padding: 15px 16px; background: transparent; color: #858b92; font-size: 10px; letter-spacing: normal; }
+    td { padding: 16px; color: #4b5a6c; font-size: 12px; }
+    .notice { margin-top: 16px; }
+    @media (max-width: 760px) {
+      .topbar { height: 66px; padding: 0 15px; }
+      .link-button { padding: 9px 11px; font-size: 10px; }
+      .page { width: calc(100% - 24px); margin-top: 22px; }
+      .welcome { align-items: start; flex-direction: column; }
+      .booking-options { grid-template-columns: 1fr; }
+      .option { min-height: 214px; padding: 22px; }
+      .option::before { width: 42%; }
+      .option-content { width: 60%; }
+      .option-art { right: 6%; width: 54px; height: 54px; font-size: 27px; }
+      .bookings { padding: 17px 13px 13px; }
+      .bookings-head { align-items: start; }
+      .bookings h2 { font-size: 29px; }
+      .table-wrap { overflow: visible; border: 0; }
+      .table-wrap table { display: none; }
+      .mobile-booking-list { display: grid; gap: 10px; }
+    }
+    @media (max-width: 420px) {
+      .brand { gap: 6px; font-size: 12px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .header-actions { gap: 6px; }
+      .option { min-height: 214px; }
+      .option p { font-size: 11px; }
+      .option-art { right: 5%; width: 46px; height: 46px; font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Rabsky home">
+      <span class="brand-mark">R</span><span class="brand-word"><span>RABSKY</span><small>BARBERSHOP</small></span>
+    </a>
+    <div class="header-actions"><a class="link-button" href="index.html">Beranda ↗</a><button class="link-button" id="logout" type="button">Keluar</button></div>
+  </header>
+  <main class="page">
+    <section class="welcome">
+      <div><div class="eyebrow">Ruang personal</div><h1 id="welcome-title">Selamat datang</h1><p id="welcome-email"></p></div>
+    </section>
+    <section class="booking-options" aria-label="Pilih cara booking">
+      <article class="option normal">
+        <div class="option-content">
+          <span class="option-tag">Pilihan lengkap</span>
+          <h2>The Rabsky Way</h2>
+          <p>Jelajahi cabang dan layanan Rabsky, lalu pilih barber dan jadwal yang paling cocok.</p>
+          <a href="booking.html?mode=normal">Mulai booking <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="option-art" aria-hidden="true">✂</div>
+      </article>
+      <article class="option quick">
+        <div class="option-content">
+          <span class="option-tag">Lebih praktis</span>
+          <h2>Quick Booking</h2>
+          <p>Lagi buru-buru? Isi detail singkat, pilih layanan dan waktu, barber Rabsky akan disesuaikan.</p>
+          <a href="booking.html?mode=quick">Booking cepat <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="option-art quick-art" aria-hidden="true">↗</div>
+      </article>
+    </section>
+    <section class="bookings">
+      <div class="bookings-head"><h2>Booking Saya</h2><span class="count" id="booking-count"></span></div>
+      <div class="table-wrap" id="booking-table"></div>
+    </section>
+    <p class="notice">Data demo tersimpan di browser ini. Gunakan server untuk akun dan booking produksi.</p>
+  </main>
+  <script>
+    const SESSION_KEY = "rabsky-session";
+    const user = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    if (!user || user.role !== "customer") {
+      location.replace("login.html");
+    } else {
+      document.querySelector("#welcome-title").textContent = `Halo, ${user.name}`;
+      document.querySelector("#welcome-email").textContent = user.email;
+      const bookings = JSON.parse(localStorage.getItem("rabsky-bookings") || "[]").filter((booking) => booking.email === user.email).slice().reverse();
+      document.querySelector("#booking-count").textContent = `${bookings.length} booking`;
+      const container = document.querySelector("#booking-table");
+      if (!bookings.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "Belum ada booking. Booking yang kamu buat akan tampil di sini.";
+        container.append(empty);
+      } else {
+        const table = document.createElement("table");
+        const head = document.createElement("thead");
+        const header = document.createElement("tr");
+        ["Kode", "Tanggal & waktu", "Cabang", "Layanan", "Barber", "Status"].forEach((label) => {
+          const cell = document.createElement("th");
+          cell.textContent = label;
+          header.append(cell);
+        });
+        head.append(header);
+        const body = document.createElement("tbody");
+        bookings.forEach((booking) => {
+          const row = document.createElement("tr");
+          [booking.code, `${booking.date} · ${booking.time}`, booking.store, booking.service, booking.barber].forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "—";
+            row.append(cell);
+          });
+          const statusCell = document.createElement("td");
+          const status = document.createElement("span");
+          const statusText = booking.status || "Upcoming";
+          status.className = `status ${statusText.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+          status.textContent = statusText;
+          statusCell.append(status);
+          row.append(statusCell);
+          body.append(row);
+        });
+        table.append(head, body);
+        const mobileList = document.createElement("div");
+        mobileList.className = "mobile-booking-list";
+        bookings.forEach((booking) => {
+          const card = document.createElement("article");
+          card.className = "mobile-booking";
+          const cardHead = document.createElement("div");
+          cardHead.className = "mobile-booking-head";
+          const bookingIdentity = document.createElement("div");
+          const date = document.createElement("strong");
+          date.textContent = `${booking.date || "Tanggal belum ditentukan"} · ${booking.time || "—"}`;
+          const code = document.createElement("span");
+          code.className = "mobile-booking-code";
+          code.textContent = booking.code || "Kode booking belum tersedia";
+          bookingIdentity.append(date, code);
+          const status = document.createElement("span");
+          const statusText = booking.status || "Upcoming";
+          status.className = `status ${statusText.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+          status.textContent = statusText;
+          cardHead.append(bookingIdentity, status);
+          const details = document.createElement("div");
+          details.className = "mobile-booking-details";
+          [["Cabang", booking.store], ["Layanan", booking.service], ["Barber", booking.barber]].forEach(([label, value]) => {
+            const item = document.createElement("div");
+            const itemLabel = document.createElement("span");
+            itemLabel.textContent = label;
+            const itemValue = document.createElement("strong");
+            itemValue.textContent = value || "—";
+            item.append(itemLabel, itemValue);
+            details.append(item);
+          });
+          card.append(cardHead, details);
+          mobileList.append(card);
+        });
+        container.append(table, mobileList);
+      }
+    }
+
+    document.querySelector("#logout").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Booking_Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue: #2874e8; --blue-dark: #1d5fbe; --red: #ef4244; --ink: #1b2b42; --paper: #f3f6fb; --muted: #68778f; --line: #e3eaf2; --sans: "DM Sans", Arial, sans-serif; --display: "Barlow Condensed", Impact, sans-serif; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; color: var(--ink); background: var(--paper); background-image: repeating-linear-gradient(135deg, transparent 0 34px, rgba(174,157,122,.055) 35px 37px, transparent 38px 70px); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .top { min-height: 72px; padding: 0 max(20px, calc((100% - 1390px)/2)); display: flex; justify-content: space-between; align-items: center; gap: 18px; background: #fff; box-shadow: 0 2px 12px rgba(37,54,76,.06); }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; letter-spacing: .12em; }
+    .mark { width: 38px; height: 38px; display: grid; place-items: center; border: 2px solid var(--blue); border-radius: 11px 11px 11px 3px; color: var(--red); font: 800 23px var(--display); }
+    .top-actions { display: flex; gap: 9px; align-items: center; }
+    .top-actions a, .top-actions button { min-height: 38px; padding: 0 13px; display: inline-flex; align-items: center; border: 1px solid #d5dce2; border-radius: 8px; background: white; color: var(--ink); font-size: 10px; font-weight: 700; }
+    .top-actions a:hover, .top-actions button:hover { border-color: var(--blue); color: var(--blue); }
+    main { width: min(1470px, calc(100% - 34px)); margin: 22px auto 55px; }
+    .auth-card { width: min(430px, 100%); margin: 6vh auto; padding: 32px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 15px 50px rgba(37,54,76,.1); }
+    .eyebrow { color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 8px 0; font: 700 36px/.95 var(--display); }
+    .auth-card p { color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin: 15px 0; }
+    .field label { color: #5e6d80; font-size: 10px; font-weight: 700; }
+    .field input { height: 44px; padding: 0 12px; border: 1px solid #dfe5e9; border-radius: 8px; outline: 0; font-size: 12px; }
+    .field input:focus { border-color: var(--blue); }
+    .btn { min-height: 43px; padding: 0 16px; border: 1px solid var(--blue); border-radius: 8px; background: var(--blue); color: white; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+    .btn:hover { background: var(--blue-dark); }
+    .message { min-height: 18px; margin-top: 12px; color: #a33b37; font-size: 11px; }
+    .demo { margin-top: 15px; padding: 11px; border-radius: 7px; background: #eef7fb; color: #5d7084; font-size: 10px; line-height: 1.7; }
+    .dashboard { display: none; }
+    .dashboard.active { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 20px; }
+    .admin-nav { position: sticky; top: 16px; padding: 14px 10px; border: 1px solid #e3e7ea; border-radius: 12px; background: rgba(255,255,255,.97); }
+    .nav-title { padding: 8px 10px 12px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .nav-item { width: 100%; min-height: 42px; margin: 2px 0; padding: 0 11px; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 7px; background: transparent; color: #647286; text-align: left; font-size: 11px; font-weight: 600; }
+    .nav-item:hover, .nav-item.active { background: #e8f5fb; color: var(--blue-dark); }
+    .nav-icon { width: 18px; color: var(--blue); text-align: center; }
+    .admin-content { min-width: 0; }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+    .dash-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 18px; }
+    .dash-head h1 { font-size: clamp(34px, 4vw, 46px); }
+    .dash-head p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 19px 0; }
+    .metric { padding: 17px 19px; border: 1px solid #e3e7ea; border-radius: 11px; background: rgba(255,255,255,.97); }
+    .metric span { display: block; color: var(--muted); font-size: 10px; }
+    .metric strong { display: block; margin-top: 7px; color: var(--ink); font: 700 31px/.95 var(--display); }
+    .metric .metric-sub { margin-top: 5px; color: #8d98a4; font-size: 9px; }
+    .overview-card { margin-top: 16px; padding: 20px; border: 1px solid #e3e7ea; border-radius: 12px; background: rgba(255,255,255,.97); }
+    .overview-card h2, .section-title { margin: 0; font: 700 27px var(--display); }
+    .section-description { margin: 5px 0 17px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .quick-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
+    .quick-link { min-height: 84px; padding: 13px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #e4e9ec; border-radius: 9px; background: white; }
+    .quick-link strong { font-size: 11px; }
+    .quick-link span { margin-top: 5px; color: var(--muted); font-size: 9px; }
+    .quick-link:hover { border-color: var(--blue); }
+    .catalog-layout { display: grid; grid-template-columns: minmax(230px, .7fr) minmax(0, 1.3fr); gap: 15px; align-items: start; }
+    .catalog-form, .catalog-list, .settings-card { padding: 19px; border: 1px solid #e3e7ea; border-radius: 11px; background: rgba(255,255,255,.97); }
+    .catalog-form h2, .catalog-list h2, .settings-card h2 { margin: 0 0 5px; font: 700 23px var(--display); }
+    .catalog-form p, .catalog-list p, .settings-card p { margin: 0 0 15px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .manage-field { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+    .manage-field label { color: #5e6d80; font-size: 9px; font-weight: 700; }
+    .manage-field input, .manage-field textarea, .manage-field select { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid #dfe5e9; border-radius: 7px; outline: 0; color: var(--ink); background: white; font: 10px var(--sans); }
+    .manage-field textarea { min-height: 67px; resize: vertical; }
+    .manage-field input:focus, .manage-field textarea:focus, .manage-field select:focus { border-color: var(--blue); }
+    .check-field { display: flex; align-items: center; gap: 8px; margin: 12px 0; color: #5e6d80; font-size: 10px; }
+    .check-field input { accent-color: var(--blue); }
+    .form-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .form-actions .btn { flex: 1; }
+    .catalog-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    .catalog-table table { width: 100%; border-collapse: collapse; text-align: left; }
+    .catalog-table th { padding: 10px; border-bottom: 1px solid var(--line); color: #858b92; font-size: 8px; text-transform: uppercase; }
+    .catalog-table td { max-width: 230px; padding: 10px; border-bottom: 1px solid #edf0f2; color: #4b5a6c; font-size: 9px; white-space: normal; }
+    .catalog-table tr:last-child td { border-bottom: 0; }
+    .catalog-actions { display: flex; gap: 5px; }
+    .catalog-actions button { padding: 6px 8px; border: 1px solid #d6dce2; border-radius: 6px; background: white; color: var(--ink); font-size: 8px; }
+    .catalog-actions button:hover { border-color: var(--blue); color: var(--blue); }
+    .active-label { color: #268252; font-weight: 700; }
+    .inactive-label { color: #a33b37; font-weight: 700; }
+    .manage-message { min-height: 15px; margin: 8px 0 0; color: #28734b; font-size: 9px; }
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .settings-card { grid-column: 1 / -1; max-width: 700px; }
+    .latest { padding: 20px 23px 15px; border: 1px solid #e3e7ea; border-radius: 13px; background: rgba(255,255,255,.97); }
+    .latest-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 15px; }
+    .latest-head h2 { margin: 0; font: 700 33px var(--display); }
+    .latest-head p { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+    .tools { display: flex; gap: 10px; margin-bottom: 12px; }
+    .tools input { flex: 1; height: 42px; padding: 0 13px; border: 1px solid #e2e6ea; border-radius: 8px; outline: 0; font-size: 11px; }
+    .tools input:focus { border-color: var(--blue); }
+    .tools select { width: 130px; padding: 0 10px; border: 1px solid #d6dce2; border-radius: 8px; background: white; color: var(--ink); font-size: 10px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { padding: 14px 13px; border-bottom: 1px solid var(--line); color: #858b92; font-size: 9px; text-transform: uppercase; }
+    td { padding: 14px 13px; border-bottom: 1px solid #edf0f2; color: #4b5a6c; font-size: 10px; }
+    tr:last-child td { border-bottom: 0; }
+    .status { padding: 4px 9px; border: 1px solid #3d9dff; border-radius: 12px; color: #1684eb; font-size: 9px; font-weight: 700; }
+    .edit-button { padding: 8px 11px; border: 1px solid var(--blue); border-radius: 7px; background: white; color: var(--blue-dark); font-size: 9px; font-weight: 700; }
+    .edit-button:hover { background: var(--blue); color: white; }
+    .edit-dialog { width: min(700px, calc(100% - 24px)); max-height: 90vh; overflow-y: auto; padding: 0; border: 0; border-radius: 13px; color: var(--ink); box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+    .edit-dialog::backdrop { background: rgba(24,35,48,.65); }
+    .edit-content { padding: 24px; }
+    .edit-header { display: flex; justify-content: space-between; align-items: start; gap: 15px; margin-bottom: 18px; }
+    .edit-header h2 { margin: 0; font: 700 29px var(--display); }
+    .edit-header p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .edit-close { border: 0; background: transparent; color: var(--muted); font-size: 23px; }
+    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .edit-field { display: flex; flex-direction: column; gap: 6px; }
+    .edit-field.full { grid-column: 1 / -1; }
+    .edit-field label { color: #5e6d80; font-size: 9px; font-weight: 700; }
+    .edit-field input, .edit-field select { width: 100%; height: 41px; padding: 0 10px; border: 1px solid #dfe5e9; border-radius: 7px; outline: 0; color: var(--ink); font-size: 11px; background: #fff; }
+    .edit-field input:focus, .edit-field select:focus { border-color: var(--blue); }
+    .edit-actions { display: flex; justify-content: end; gap: 9px; margin-top: 20px; }
+    .edit-cancel { border: 1px solid #d6dce2; background: white; color: var(--ink); }
+    .edit-message { min-height: 16px; margin: 10px 0 0; color: #a33b37; font-size: 10px; }
+    .empty { padding: 24px 12px !important; color: var(--muted); text-align: center; }
+    .bottom { display: flex; justify-content: space-between; gap: 12px; padding: 12px 3px 0; color: var(--muted); font-size: 10px; }
+    .notice { margin-top: 14px; color: var(--muted); text-align: center; font-size: 9px; }
+    @media (max-width: 700px) {
+      .top { min-height: 64px; padding: 8px 13px; }
+      .brand { font-size: 11px; }
+      .mark { width: 33px; height: 33px; }
+      main { width: calc(100% - 24px); margin-top: 20px; }
+      .metrics { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .metric { padding: 14px; }
+      .metric strong { font-size: 27px; }
+      .dashboard.active { display: block; }
+      .admin-nav { position: static; display: flex; gap: 4px; overflow-x: auto; margin-bottom: 16px; padding: 7px; }
+      .nav-title { display: none; }
+      .nav-item { width: auto; min-width: max-content; min-height: 37px; padding: 0 10px; }
+      .nav-icon { width: auto; }
+      .catalog-layout { grid-template-columns: 1fr; }
+      .quick-links { grid-template-columns: 1fr 1fr; }
+      .settings-grid { grid-template-columns: 1fr; }
+      .settings-card { grid-column: auto; }
+      .latest { padding: 15px 11px; }
+      .latest-head { align-items: start; flex-direction: column; }
+      .tools { flex-direction: column; }
+      .tools select { width: 100%; height: 40px; }
+      .bottom { flex-direction: column; }
+      .auth-card { padding: 25px 20px; }
+      .edit-content { padding: 19px; }
+      .edit-grid { grid-template-columns: 1fr; }
+      .edit-field.full { grid-column: auto; }
+    }
+    :root {
+      --blue: #2874e8;
+      --blue-dark: #1d5fbe;
+      --red: #ef4244;
+      --ink: #1b2b42;
+      --paper: #f3f6fb;
+      --muted: #68778f;
+      --line: #e3eaf2;
+    }
+    body { background: radial-gradient(ellipse at 12% 0, #fff 0, transparent 38%), var(--paper); }
+    .top { border-bottom: 1px solid var(--line); box-shadow: 0 4px 18px rgba(34,75,135,.09); }
+    main { margin-top: 27px; }
+    .admin-nav { border-color: #173c59; background: #173c59; box-shadow: 0 12px 28px rgba(24,52,77,.12); }
+    .nav-title { color: #a9bfd1; }
+    .nav-item { min-height: 44px; border-radius: 9px; color: #d7e3ed; transition: background .18s, color .18s; }
+    .nav-item:hover { background: rgba(255,255,255,.09); color: #fff; }
+    .nav-item.active { background: #2874e8; color: #fff; }
+    .nav-icon { color: #79d4dc; }
+    .nav-item.active .nav-icon { color: #fff; }
+    .dash-head { margin-bottom: 22px; }
+    .dash-head h1 { margin-top: 7px; color: #1d2c40; }
+    .metrics { gap: 14px; margin: 20px 0; }
+    .metric { position: relative; overflow: hidden; padding: 19px; border-color: var(--line); border-radius: 14px; background: #fff; box-shadow: 0 5px 16px rgba(37,54,76,.035); }
+    .metric:nth-child(1) { border-top: 3px solid #2874e8; }
+    .metric:nth-child(2) { border-top: 3px solid #4b91e5; }
+    .metric:nth-child(3) { border-top: 3px solid #278caf; }
+    .metric:nth-child(4) { border-top: 3px solid #607cbd; }
+    .metric strong { margin-top: 11px; font-size: 34px; }
+    .metric .metric-sub { margin-top: 7px; }
+    .overview-card, .latest, .catalog-form, .catalog-list, .settings-card {
+      border-color: var(--line);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 5px 18px rgba(37,54,76,.035);
+    }
+    .overview-card { margin-top: 18px; padding: 22px; }
+    .overview-card h2, .section-title { color: #20344a; font-size: 28px; }
+    .section-description { margin-top: 7px; font-size: 11px; }
+    .quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .quick-link { position: relative; min-height: 76px; padding: 12px 14px 12px 58px; border-color: var(--line); border-radius: 11px; text-align: left; transition: border-color .18s, transform .18s, box-shadow .18s; }
+    .quick-link::before { position: absolute; left: 13px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: #e8f1ff; color: #2874e8; font-size: 14px; font-weight: 700; }
+    .quick-link:nth-child(1)::before { content: "▤"; background: #e8f1ff; color: #2874e8; }
+    .quick-link:nth-child(2)::before { content: "⌖"; background: #e5f1ff; color: #2874e8; }
+    .quick-link:nth-child(3)::before { content: "✂"; background: #eaf3ff; color: #1d5fbe; }
+    .quick-link:nth-child(4)::before { content: "♙"; background: #edf2fb; color: #526faa; }
+    .quick-link strong { font-size: 11px; }
+    .quick-link span { font-size: 10px; }
+    .quick-link:hover { transform: translateY(-2px); border-color: #b7d1f6; box-shadow: 0 6px 16px rgba(37,89,158,.08); }
+    .catalog-form, .catalog-list, .settings-card { padding: 21px; }
+    .catalog-form h2, .catalog-list h2, .settings-card h2 { color: #20344a; font-size: 25px; }
+    .manage-field input, .manage-field textarea, .manage-field select,
+    .tools input, .tools select, .edit-field input, .edit-field select {
+      border-color: #dfe6ee;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    .manage-field input:focus, .manage-field textarea:focus, .manage-field select:focus,
+    .tools input:focus, .tools select:focus, .edit-field input:focus, .edit-field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(40,116,232,.1);
+    }
+    .btn { border-color: var(--blue); border-radius: 9px; background: var(--blue); transition: background .18s, transform .18s; }
+    .btn:hover { transform: translateY(-1px); }
+    .edit-cancel { border-color: #d9e1ea; background: #fff; }
+    .table-wrap, .catalog-table { border-color: var(--line); border-radius: 11px; }
+    th { color: #738198; background: #f8fafd; }
+    .status { border-color: #b8d4ff; background: #eef5ff; color: #2868c8; }
+    .edit-button { border-color: #c9dcf9; border-radius: 8px; background: #f6f9ff; color: #245da8; }
+    .edit-dialog { border-radius: 16px; }
+    @media (max-width: 700px) {
+      main { margin-top: 18px; }
+      .admin-nav { border-color: #173c59; background: #173c59; }
+      .quick-links { grid-template-columns: 1fr 1fr; }
+      .overview-card { padding: 17px 14px; }
+      .metric { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span class="mark">R</span><span>RABSKY</span></a>
+    <div class="top-actions"><a href="index.html">Beranda</a><button type="button" id="logout">Keluar</button></div>
+  </header>
+  <main>
+    <section class="dashboard active" id="dashboard">
+      <aside class="admin-nav" aria-label="Menu admin">
+        <div class="nav-title">Store management</div>
+        <button class="nav-item active" type="button" data-page="overview"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-item" type="button" data-page="bookings"><span class="nav-icon">▤</span>Booking</button>
+        <button class="nav-item" type="button" data-page="stores"><span class="nav-icon">⌖</span>Cabang</button>
+        <button class="nav-item" type="button" data-page="services"><span class="nav-icon">✂</span>Layanan</button>
+        <button class="nav-item" type="button" data-page="barbers"><span class="nav-icon">♙</span>Barber</button>
+        <button class="nav-item" type="button" data-page="settings"><span class="nav-icon">⚙</span>Pengaturan</button>
+      </aside>
+      <div class="admin-content">
+        <section class="page-view active" id="page-overview">
+          <div class="dash-head"><div><div class="eyebrow">Ringkasan Rabsky</div><h1>Dashboard</h1><p id="admin-email-label"></p></div></div>
+          <section class="metrics" aria-label="Ringkasan operasional">
+            <article class="metric"><span>Total booking</span><strong id="metric-total">0</strong><div class="metric-sub">Semua reservasi</div></article>
+            <article class="metric"><span>Booking upcoming</span><strong id="metric-upcoming">0</strong><div class="metric-sub">Perlu dipantau</div></article>
+            <article class="metric"><span>Cabang aktif</span><strong id="metric-stores">0</strong><div class="metric-sub">Lokasi operasional</div></article>
+            <article class="metric"><span>Layanan aktif</span><strong id="metric-services">0</strong><div class="metric-sub">Tersedia untuk customer</div></article>
+          </section>
+          <section class="overview-card">
+            <h2>Kelola operasional toko</h2>
+            <p class="section-description">Atur cabang, menu layanan, barber, dan informasi jam buka. Perubahan katalog akan muncul di halaman booking.</p>
+            <div class="quick-links">
+              <button class="quick-link" type="button" data-page="bookings"><strong>Booking customer</strong><span>Pantau dan edit reservasi</span></button>
+              <button class="quick-link" type="button" data-page="stores"><strong>Cabang toko</strong><span>Kelola alamat dan status</span></button>
+              <button class="quick-link" type="button" data-page="services"><strong>Menu layanan</strong><span>Atur harga dan durasi</span></button>
+              <button class="quick-link" type="button" data-page="barbers"><strong>Tim barber</strong><span>Atur barber yang tersedia</span></button>
+            </div>
+          </section>
+          <section class="overview-card">
+            <h2>Booking terbaru</h2>
+            <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Customer</th><th>Cabang</th><th>Layanan</th><th>Status</th></tr></thead><tbody id="recent-rows"></tbody></table></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-bookings">
+          <div class="dash-head"><div><div class="eyebrow">Reservasi customer</div><h1>Booking</h1><p>Pantau dan edit detail reservasi customer.</p></div></div>
+          <section class="latest">
+            <div class="tools"><input type="search" id="search" placeholder="Cari tanggal, cabang, layanan, customer...">
+              <select id="filter" aria-label="Filter booking"><option value="all">Semua status</option><option value="upcoming">Upcoming</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Date & Time</th><th>Customer</th><th>Store</th><th>Barber</th><th>Service</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+            <div class="bottom"><span id="count">Page 1 of 1</span><span>Data tersimpan di browser ini</span></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-stores">
+          <div class="dash-head"><div><div class="eyebrow">Lokasi operasional</div><h1>Cabang Toko</h1><p>Tambah, edit, atau nonaktifkan cabang Rabsky.</p></div></div>
+          <div class="catalog-layout">
+            <form class="catalog-form" id="store-form">
+              <h2 id="store-form-title">Tambah cabang</h2><p>Cabang aktif akan tampil di pilihan lokasi booking.</p>
+              <input type="hidden" name="id">
+              <div class="manage-field"><label for="store-name">Nama cabang</label><input id="store-name" name="name" required></div>
+              <div class="manage-field"><label for="store-area">Kota / area</label><input id="store-area" name="area" required></div>
+              <div class="manage-field"><label for="store-address">Alamat lengkap</label><textarea id="store-address" name="address" required></textarea></div>
+              <label class="check-field"><input type="checkbox" name="active" checked> Cabang aktif</label>
+              <div class="form-actions"><button class="btn" type="submit">Simpan cabang</button><button class="btn edit-cancel" type="button" data-reset="store-form">Reset</button></div>
+              <p class="manage-message" id="store-message" role="status"></p>
+            </form>
+            <section class="catalog-list"><h2>Daftar cabang</h2><p>Cabang nonaktif tidak muncul di formulir booking baru.</p>
+              <div class="catalog-table"><table><thead><tr><th>Cabang</th><th>Area / alamat</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="store-rows"></tbody></table></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-services">
+          <div class="dash-head"><div><div class="eyebrow">Menu dan harga</div><h1>Layanan</h1><p>Atur layanan yang tersedia, harga, dan durasinya.</p></div></div>
+          <div class="catalog-layout">
+            <form class="catalog-form" id="service-form">
+              <h2 id="service-form-title">Tambah layanan</h2><p>Perubahan akan dipakai untuk booking customer berikutnya.</p>
+              <input type="hidden" name="id">
+              <div class="manage-field"><label for="service-name">Nama layanan</label><input id="service-name" name="name" required></div>
+              <div class="manage-field"><label for="service-price">Harga (Rp)</label><input id="service-price" name="price" type="number" min="0" step="1000" required></div>
+              <div class="manage-field"><label for="service-duration">Durasi (menit)</label><input id="service-duration" name="duration" type="number" min="10" step="5" required></div>
+              <div class="manage-field"><label for="service-description">Deskripsi</label><textarea id="service-description" name="description" required></textarea></div>
+              <div class="manage-field"><label for="service-includes">Termasuk (pisahkan dengan koma)</label><input id="service-includes" name="includes" placeholder="Konsultasi, hair wash, styling"></div>
+              <label class="check-field"><input type="checkbox" name="active" checked> Layanan aktif</label>
+              <div class="form-actions"><button class="btn" type="submit">Simpan layanan</button><button class="btn edit-cancel" type="button" data-reset="service-form">Reset</button></div>
+              <p class="manage-message" id="service-message" role="status"></p>
+            </form>
+            <section class="catalog-list"><h2>Menu layanan</h2><p>Layanan nonaktif tidak bisa dipilih pada booking baru.</p>
+              <div class="catalog-table"><table><thead><tr><th>Nama</th><th>Harga</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="service-rows"></tbody></table></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-barbers">
+          <div class="dash-head"><div><div class="eyebrow">Tim operasional</div><h1>Barber</h1><p>Atur barber dan status ketersediaan untuk booking.</p></div></div>
+          <div class="catalog-layout">
+            <form class="catalog-form" id="barber-form">
+              <h2 id="barber-form-title">Tambah barber</h2><p>Barber aktif akan muncul saat customer memilih hair artist.</p>
+              <input type="hidden" name="id">
+              <div class="manage-field"><label for="barber-name">Nama barber</label><input id="barber-name" name="name" required></div>
+              <div class="manage-field"><label for="barber-specialty">Keahlian / deskripsi</label><input id="barber-specialty" name="subtitle" required></div>
+              <div class="manage-field"><label for="barber-rating">Rating</label><input id="barber-rating" name="rating" type="number" min="1" max="5" step="0.1" value="5" required></div>
+              <label class="check-field"><input type="checkbox" name="active" checked> Barber aktif</label>
+              <div class="form-actions"><button class="btn" type="submit">Simpan barber</button><button class="btn edit-cancel" type="button" data-reset="barber-form">Reset</button></div>
+              <p class="manage-message" id="barber-message" role="status"></p>
+            </form>
+            <section class="catalog-list"><h2>Daftar barber</h2><p>Barber nonaktif tidak tersedia untuk booking baru.</p>
+              <div class="catalog-table"><table><thead><tr><th>Nama</th><th>Keahlian</th><th>Rating</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="barber-rows"></tbody></table></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-settings">
+          <div class="dash-head"><div><div class="eyebrow">Profil toko</div><h1>Pengaturan</h1><p>Atur kontak dan jam layanan Rabsky.</p></div></div>
+          <form class="settings-card" id="settings-form">
+            <h2>Informasi toko & jam buka</h2><p>Jam buka akan menentukan pilihan waktu yang tersedia saat customer booking.</p>
+            <div class="settings-grid">
+              <div class="manage-field"><label for="setting-phone">Nomor telepon toko</label><input id="setting-phone" name="phone" type="tel" required></div>
+              <div class="manage-field"><label for="setting-open">Jam buka</label><input id="setting-open" name="openTime" type="time" required></div>
+              <div class="manage-field"><label for="setting-close">Jam tutup</label><input id="setting-close" name="closeTime" type="time" required></div>
+            </div>
+            <button class="btn" type="submit">Simpan pengaturan</button><p class="manage-message" id="settings-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
+    <form class="edit-content" id="edit-form">
+      <div class="edit-header"><div><h2 id="edit-title">Edit booking</h2><p id="edit-code"></p></div><button class="edit-close" type="button" id="close-edit" aria-label="Tutup">×</button></div>
+      <div class="edit-grid">
+        <div class="edit-field"><label for="edit-name">Nama customer</label><input id="edit-name" name="name" required></div>
+        <div class="edit-field"><label for="edit-phone">Nomor telepon</label><input id="edit-phone" name="phone" type="tel" required></div>
+        <div class="edit-field"><label for="edit-store">Cabang</label><input id="edit-store" name="store" required></div>
+        <div class="edit-field"><label for="edit-barber">Barber</label><input id="edit-barber" name="barber" required></div>
+        <div class="edit-field"><label for="edit-service">Layanan</label><input id="edit-service" name="service" required></div>
+        <div class="edit-field"><label for="edit-price">Harga (Rp)</label><input id="edit-price" name="price" type="number" min="0" step="1000" required></div>
+        <div class="edit-field"><label for="edit-date">Tanggal</label><input id="edit-date" name="date" type="date" required></div>
+        <div class="edit-field"><label for="edit-time">Jam</label><input id="edit-time" name="time" type="time" required></div>
+        <div class="edit-field full"><label for="edit-status">Status booking</label><select id="edit-status" name="status"><option>Upcoming</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div>
+      </div>
+      <p class="edit-message" id="edit-message" role="status" aria-live="polite"></p>
+      <div class="edit-actions"><button class="btn edit-cancel" type="button" id="cancel-edit">Batal</button><button class="btn" type="submit">Simpan perubahan</button></div>
+    </form>
+  </dialog>
+  <script>
+    const ADMIN_EMAIL = "admin@rabsky.id";
+    const sessionKey = "rabsky-session";
+    const STORE_KEY = "rabsky-stores";
+    const SERVICE_KEY = "rabsky-services";
+    const BARBER_KEY = "rabsky-artists";
+    const SETTINGS_KEY = "rabsky-settings";
+    const DEFAULT_STORES = [
+      { id: "panglima-polim", name: "Rabsky Panglima Polim", area: "Jakarta Selatan", address: "Jl. Panglima Polim No. 24, Jakarta Selatan", active: true },
+      { id: "kemang", name: "Rabsky Kemang", area: "Jakarta Selatan", address: "Area Kemang, Jakarta Selatan · lokasi demo", active: true },
+      { id: "bekasi", name: "Rabsky Bekasi", area: "Bekasi", address: "Area Bekasi · lokasi demo", active: true }
+    ];
+    const DEFAULT_SERVICES = [
+      { id: "haircut", name: "Haircut", price: 85000, duration: 45, description: "Potongan personal dengan konsultasi gaya, hair wash, dan styling akhir.", includes: ["Konsultasi", "Hair cut", "Hair wash", "Blow dry", "Styling"], active: true },
+      { id: "cut-shave", name: "Haircut & Shave", price: 125000, duration: 60, description: "Potong rambut pilihanmu dilengkapi hot towel dan cukur presisi.", includes: ["Konsultasi", "Hair cut", "Hot towel", "Shave", "Styling"], active: true },
+      { id: "beard", name: "Beard Trim", price: 55000, duration: 25, description: "Rapikan dan bentuk janggut dengan detail bersih dan natural.", includes: ["Konsultasi", "Beard trim", "Hot towel"], active: true }
+    ];
+    const DEFAULT_BARBERS = [
+      { id: "rabsky", name: "Rabsky", rating: "5.0", subtitle: "Senior barber", active: true },
+      { id: "dika", name: "Dika", rating: "4.9", subtitle: "Classic & fade", active: true },
+      { id: "arga", name: "Arga", rating: "4.9", subtitle: "Modern styles", active: true }
+    ];
+    const DEFAULT_SETTINGS = {
+      phone: "(021) 555-0188",
+      openTime: "10:00",
+      closeTime: "21:00"
+    };
+    const logoutButton = document.querySelector("#logout");
+    const editDialog = document.querySelector("#edit-dialog");
+    let editingIndex = null;
+
+    function readCatalog(key, defaults) {
+      const saved = localStorage.getItem(key);
+      return saved === null ? defaults.map((item) => ({ ...item })) : JSON.parse(saved);
+    }
+
+    function createId(name) {
+      const slug = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
+      return `${slug}-${Date.now().toString(36)}`;
+    }
+
+    function showPage(pageName) {
+      document.querySelectorAll(".page-view").forEach((page) => page.classList.toggle("active", page.id === `page-${pageName}`));
+      document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.page === pageName));
+      if (pageName === "bookings") renderBookings();
+      if (pageName === "overview") renderOverview();
+    }
+
+    function renderOverview() {
+      const bookings = JSON.parse(localStorage.getItem("rabsky-bookings") || "[]");
+      const stores = readCatalog(STORE_KEY, DEFAULT_STORES);
+      const services = readCatalog(SERVICE_KEY, DEFAULT_SERVICES);
+      document.querySelector("#metric-total").textContent = bookings.length;
+      document.querySelector("#metric-upcoming").textContent = bookings.filter((booking) => (booking.status || "Upcoming").toLowerCase() === "upcoming").length;
+      document.querySelector("#metric-stores").textContent = stores.filter((store) => store.active !== false).length;
+      document.querySelector("#metric-services").textContent = services.filter((service) => service.active !== false).length;
+
+      const recentRows = document.querySelector("#recent-rows");
+      recentRows.replaceChildren();
+      const recent = bookings.slice().reverse().slice(0, 5);
+      if (!recent.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.className = "empty";
+        cell.textContent = "Belum ada booking customer.";
+        row.append(cell);
+        recentRows.append(row);
+        return;
+      }
+      recent.forEach((booking) => {
+        const row = document.createElement("tr");
+        const values = [`${booking.date || "—"} ${booking.time || ""}`, booking.name, booking.store, booking.service, booking.status || "Upcoming"];
+        values.forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value || "—";
+          row.append(cell);
+        });
+        recentRows.append(row);
+      });
+    }
+
+    function renderBookings() {
+      document.querySelector("#admin-email-label").textContent = ADMIN_EMAIL;
+      const query = document.querySelector("#search").value.trim().toLowerCase();
+      const filter = document.querySelector("#filter").value;
+      const allBookings = JSON.parse(localStorage.getItem("rabsky-bookings") || "[]");
+      const normalizeStatus = (booking) => (booking.status || "Upcoming").toLowerCase();
+      const counts = {
+        total: allBookings.length,
+        upcoming: allBookings.filter((booking) => normalizeStatus(booking) === "upcoming").length,
+        confirmed: allBookings.filter((booking) => normalizeStatus(booking) === "confirmed").length,
+        completed: allBookings.filter((booking) => normalizeStatus(booking) === "completed").length
+      };
+      document.querySelector("#metric-total").textContent = counts.total;
+      document.querySelector("#metric-upcoming").textContent = counts.upcoming;
+      document.querySelector("#metric-stores").textContent = readCatalog(STORE_KEY, DEFAULT_STORES).filter((store) => store.active !== false).length;
+      document.querySelector("#metric-services").textContent = readCatalog(SERVICE_KEY, DEFAULT_SERVICES).filter((service) => service.active !== false).length;
+
+      const bookings = allBookings.map((booking, index) => ({ booking, index })).reverse().filter(({ booking }) => {
+        const searchable = [booking.date, booking.time, booking.name, booking.store, booking.barber, booking.service, booking.phone, booking.email, booking.code].join(" ").toLowerCase();
+        return searchable.includes(query) && (filter === "all" || normalizeStatus(booking) === filter);
+      });
+      const body = document.querySelector("#rows");
+      body.replaceChildren();
+      if (!bookings.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 7;
+        cell.className = "empty";
+        cell.textContent = query ? "Tidak ada booking yang cocok." : "Belum ada booking customer.";
+        row.append(cell);
+        body.append(row);
+      } else {
+        bookings.forEach(({ booking, index }) => {
+          const row = document.createElement("tr");
+          const date = booking.date ? new Date(`${booking.date}T00:00:00`).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "";
+          [date ? `${date} ${booking.time || ""}` : booking.time, booking.name, booking.store, booking.barber, booking.service].forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "—";
+            row.append(cell);
+          });
+          const statusCell = document.createElement("td");
+          const status = document.createElement("span");
+          status.className = "status";
+          status.textContent = booking.status || "Upcoming";
+          statusCell.append(status);
+          row.append(statusCell);
+          const action = document.createElement("td");
+          const editButton = document.createElement("button");
+          editButton.className = "edit-button";
+          editButton.type = "button";
+          editButton.textContent = "Edit";
+          editButton.addEventListener("click", () => openEditDialog(index, booking));
+          action.append(editButton);
+          row.append(action);
+          body.append(row);
+        });
+      }
+      document.querySelector("#count").textContent = `Page 1 of 1 · ${bookings.length} booking${bookings.length === 1 ? "" : "s"}`;
+    }
+
+    function setManagementMessage(id, text, isError) {
+      const message = document.querySelector(`#${id}`);
+      message.textContent = text;
+      message.style.color = isError ? "#a33b37" : "#28734b";
+    }
+
+    function resetManagementForm(formId, titleId, title) {
+      const form = document.querySelector(`#${formId}`);
+      form.reset();
+      form.elements.namedItem("id").value = "";
+      form.querySelector('[name="active"]').checked = true;
+      document.querySelector(`#${titleId}`).textContent = title;
+    }
+
+    function wouldDeactivateLastItem(items, id, active) {
+      return !active && items.filter((item) => item.active !== false && item.id !== id).length === 0;
+    }
+
+    function appendCatalogRow(body, values, item, onEdit, onToggle, statusText) {
+      const row = document.createElement("tr");
+      values.forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value || "—";
+        row.append(cell);
+      });
+      const statusCell = document.createElement("td");
+      const status = document.createElement("span");
+      status.className = item.active === false ? "inactive-label" : "active-label";
+      status.textContent = item.active === false ? "Nonaktif" : "Aktif";
+      statusCell.append(status);
+      row.append(statusCell);
+
+      const actionCell = document.createElement("td");
+      const actions = document.createElement("div");
+      actions.className = "catalog-actions";
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.textContent = "Edit";
+      edit.addEventListener("click", onEdit);
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.textContent = item.active === false ? "Aktifkan" : "Nonaktifkan";
+      toggle.addEventListener("click", onToggle);
+      actions.append(edit, toggle);
+      actionCell.append(actions);
+      row.append(actionCell);
+      body.append(row);
+    }
+
+    function renderStores() {
+      const stores = readCatalog(STORE_KEY, DEFAULT_STORES);
+      const body = document.querySelector("#store-rows");
+      body.replaceChildren();
+      stores.forEach((store) => appendCatalogRow(body, [store.name, `${store.area} · ${store.address}`], store,
+        () => {
+          const form = document.querySelector("#store-form");
+          form.elements.namedItem("id").value = store.id;
+          form.elements.namedItem("name").value = store.name;
+          form.elements.namedItem("area").value = store.area;
+          form.elements.namedItem("address").value = store.address;
+          form.elements.namedItem("active").checked = store.active !== false;
+          document.querySelector("#store-form-title").textContent = "Edit cabang";
+          form.scrollIntoView({ behavior: "smooth", block: "start" });
+        },
+        () => toggleCatalogItem(STORE_KEY, DEFAULT_STORES, store, "store-message", renderStores),
+        "store"
+      ));
+    }
+
+    function renderServices() {
+      const services = readCatalog(SERVICE_KEY, DEFAULT_SERVICES);
+      const body = document.querySelector("#service-rows");
+      body.replaceChildren();
+      services.forEach((service) => appendCatalogRow(body, [
+        service.name,
+        `Rp ${Number(service.price).toLocaleString("id-ID")}`,
+        `${service.duration} menit`
+      ], service,
+      () => {
+        const form = document.querySelector("#service-form");
+        form.elements.namedItem("id").value = service.id;
+        form.elements.namedItem("name").value = service.name;
+        form.elements.namedItem("price").value = service.price;
+        form.elements.namedItem("duration").value = service.duration;
+        form.elements.namedItem("description").value = service.description;
+        form.elements.namedItem("includes").value = (service.includes || []).join(", ");
+        form.elements.namedItem("active").checked = service.active !== false;
+        document.querySelector("#service-form-title").textContent = "Edit layanan";
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+      },
+      () => toggleCatalogItem(SERVICE_KEY, DEFAULT_SERVICES, service, "service-message", renderServices),
+      "service"
+      ));
+    }
+
+    function renderBarbers() {
+      const barbers = readCatalog(BARBER_KEY, DEFAULT_BARBERS);
+      const body = document.querySelector("#barber-rows");
+      body.replaceChildren();
+      barbers.forEach((barber) => appendCatalogRow(body, [barber.name, barber.subtitle, barber.rating], barber,
+        () => {
+          const form = document.querySelector("#barber-form");
+          form.elements.namedItem("id").value = barber.id;
+          form.elements.namedItem("name").value = barber.name;
+          form.elements.namedItem("subtitle").value = barber.subtitle;
+          form.elements.namedItem("rating").value = barber.rating;
+          form.elements.namedItem("active").checked = barber.active !== false;
+          document.querySelector("#barber-form-title").textContent = "Edit barber";
+          form.scrollIntoView({ behavior: "smooth", block: "start" });
+        },
+        () => toggleCatalogItem(BARBER_KEY, DEFAULT_BARBERS, barber, "barber-message", renderBarbers),
+        "barber"
+      ));
+    }
+
+    function toggleCatalogItem(key, defaults, item, messageId, render) {
+      const items = readCatalog(key, defaults);
+      const activeCount = items.filter((entry) => entry.active !== false).length;
+      if (item.active !== false && activeCount <= 1) {
+        setManagementMessage(messageId, "Minimal satu pilihan harus tetap aktif agar customer bisa booking.", true);
+        return;
+      }
+      const selected = items.find((entry) => entry.id === item.id);
+      if (!selected) return;
+      selected.active = selected.active === false;
+      localStorage.setItem(key, JSON.stringify(items));
+      setManagementMessage(messageId, `${selected.name} sekarang ${selected.active ? "aktif" : "nonaktif"}.`, false);
+      render();
+      renderOverview();
+    }
+
+    function renderSettings() {
+      const saved = localStorage.getItem(SETTINGS_KEY);
+      const settings = saved === null ? DEFAULT_SETTINGS : { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+      const form = document.querySelector("#settings-form");
+      Object.entries(settings).forEach(([name, value]) => {
+        const field = form.elements.namedItem(name);
+        if (field) field.value = value;
+      });
+    }
+
+    function renderAll() {
+      renderOverview();
+      renderBookings();
+      renderStores();
+      renderServices();
+      renderBarbers();
+      renderSettings();
+    }
+
+    function openEditDialog(index, booking) {
+      editingIndex = index;
+      document.querySelector("#edit-code").textContent = `Kode booking: ${booking.code || "belum tersedia"}`;
+      document.querySelector("#edit-name").value = booking.name || "";
+      document.querySelector("#edit-phone").value = booking.phone || "";
+      document.querySelector("#edit-store").value = booking.store || "";
+      document.querySelector("#edit-barber").value = booking.barber || "";
+      document.querySelector("#edit-service").value = booking.service || "";
+      const priceFromService = String(booking.service || "").match(/Rp\s*([\d.]+)/i);
+      const parsedPrice = priceFromService ? Number(priceFromService[1].replace(/\./g, "")) : 0;
+      document.querySelector("#edit-price").value = booking.price === undefined ? parsedPrice : booking.price;
+      document.querySelector("#edit-date").value = booking.date || "";
+      document.querySelector("#edit-time").value = String(booking.time || "").replace(".", ":");
+      document.querySelector("#edit-status").value = ["Upcoming", "Confirmed", "Completed", "Cancelled"].find((status) => status.toLowerCase() === (booking.status || "upcoming").toLowerCase()) || "Upcoming";
+      document.querySelector("#edit-message").textContent = "";
+      editDialog.showModal();
+    }
+
+    document.querySelector("#edit-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (editingIndex === null || !form.reportValidity()) return;
+      const bookings = JSON.parse(localStorage.getItem("rabsky-bookings") || "[]");
+      if (!bookings[editingIndex]) {
+        document.querySelector("#edit-message").textContent = "Booking sudah tidak ditemukan. Muat ulang dashboard.";
+        return;
+      }
+      const data = new FormData(form);
+      bookings[editingIndex] = {
+        ...bookings[editingIndex],
+        name: data.get("name").trim(),
+        phone: data.get("phone").trim(),
+        store: data.get("store").trim(),
+        barber: data.get("barber").trim(),
+        service: data.get("service").trim(),
+        price: Number(data.get("price")),
+        date: data.get("date"),
+        time: data.get("time"),
+        status: data.get("status"),
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem("rabsky-bookings", JSON.stringify(bookings));
+      editingIndex = null;
+      editDialog.close();
+      renderBookings();
+    });
+
+    document.querySelector("#store-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const stores = readCatalog(STORE_KEY, DEFAULT_STORES);
+      const id = data.get("id") || createId(data.get("name"));
+      const item = { id, name: data.get("name").trim(), area: data.get("area").trim(), address: data.get("address").trim(), active: data.get("active") === "on" };
+      const index = stores.findIndex((store) => store.id === id);
+      if (wouldDeactivateLastItem(stores, id, item.active)) {
+        setManagementMessage("store-message", "Minimal satu cabang harus tetap aktif.", true);
+        return;
+      }
+      if (index < 0) stores.push(item);
+      else stores[index] = { ...stores[index], ...item };
+      localStorage.setItem(STORE_KEY, JSON.stringify(stores));
+      resetManagementForm("store-form", "store-form-title", "Tambah cabang");
+      setManagementMessage("store-message", "Data cabang berhasil disimpan.", false);
+      renderStores();
+      renderOverview();
+    });
+
+    document.querySelector("#service-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const services = readCatalog(SERVICE_KEY, DEFAULT_SERVICES);
+      const id = data.get("id") || createId(data.get("name"));
+      const item = {
+        id,
+        name: data.get("name").trim(),
+        price: Number(data.get("price")),
+        duration: Number(data.get("duration")),
+        description: data.get("description").trim(),
+        includes: data.get("includes").split(",").map((value) => value.trim()).filter(Boolean),
+        active: data.get("active") === "on"
+      };
+      const index = services.findIndex((service) => service.id === id);
+      if (wouldDeactivateLastItem(services, id, item.active)) {
+        setManagementMessage("service-message", "Minimal satu layanan harus tetap aktif.", true);
+        return;
+      }
+      if (index < 0) services.push(item);
+      else services[index] = { ...services[index], ...item };
+      localStorage.setItem(SERVICE_KEY, JSON.stringify(services));
+      resetManagementForm("service-form", "service-form-title", "Tambah layanan");
+      setManagementMessage("service-message", "Data layanan berhasil disimpan.", false);
+      renderServices();
+      renderOverview();
+    });
+
+    document.querySelector("#barber-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const barbers = readCatalog(BARBER_KEY, DEFAULT_BARBERS);
+      const id = data.get("id") || createId(data.get("name"));
+      const item = { id, name: data.get("name").trim(), subtitle: data.get("subtitle").trim(), rating: Number(data.get("rating")).toFixed(1), active: data.get("active") === "on" };
+      const index = barbers.findIndex((barber) => barber.id === id);
+      if (wouldDeactivateLastItem(barbers, id, item.active)) {
+        setManagementMessage("barber-message", "Minimal satu barber harus tetap aktif.", true);
+        return;
+      }
+      if (index < 0) barbers.push(item);
+      else barbers[index] = { ...barbers[index], ...item };
+      localStorage.setItem(BARBER_KEY, JSON.stringify(barbers));
+      resetManagementForm("barber-form", "barber-form-title", "Tambah barber");
+      setManagementMessage("barber-message", "Data barber berhasil disimpan.", false);
+      renderBarbers();
+      renderOverview();
+    });
+
+    document.querySelector("#settings-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      if (data.get("closeTime") <= data.get("openTime")) {
+        setManagementMessage("settings-message", "Jam tutup harus setelah jam buka.", true);
+        return;
+      }
+      const settings = {
+        phone: data.get("phone").trim(),
+        openTime: data.get("openTime"),
+        closeTime: data.get("closeTime")
+      };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      setManagementMessage("settings-message", "Pengaturan toko berhasil disimpan.", false);
+    });
+
+    document.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => showPage(button.dataset.page)));
+    document.querySelectorAll("[data-reset]").forEach((button) => button.addEventListener("click", () => {
+      const form = document.querySelector(`#${button.dataset.reset}`);
+      const titleId = `${button.dataset.reset.replace("-form", "")}-form-title`;
+      const title = button.dataset.reset === "store-form" ? "Tambah cabang" : button.dataset.reset === "service-form" ? "Tambah layanan" : "Tambah barber";
+      resetManagementForm(button.dataset.reset, titleId, title);
+    }));
+    document.querySelector("#close-edit").addEventListener("click", () => editDialog.close());
+    document.querySelector("#cancel-edit").addEventListener("click", () => editDialog.close());
+    editDialog.addEventListener("close", () => { editingIndex = null; });
+    document.querySelector("#search").addEventListener("input", renderBookings);
+    document.querySelector("#filter").addEventListener("change", renderBookings);
+    logoutButton.addEventListener("click", () => {
+      localStorage.removeItem(sessionKey);
+      location.href = "login.html";
+    });
+
+    const session = JSON.parse(localStorage.getItem(sessionKey) || "null");
+    if (!session || session.role !== "admin" || session.email !== ADMIN_EMAIL) {
+      location.replace("login.html?next=admin");
+    } else {
+      renderAll();
+    }
+  </script>
+</body>
+</html>

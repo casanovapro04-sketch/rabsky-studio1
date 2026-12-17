@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6fb">
+  <meta name="description" content="Masuk atau buat akun Rabsky untuk mengelola jadwal booking barbershop.">
+  <title>Booking_Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue: #2874e8; --blue-dark: #1d5fbe; --red: #ef4244; --ink: #1b2b42; --paper: #f3f6fb; --muted: #68778f; --sans: "DM Sans", Arial, sans-serif; --display: "Barlow Condensed", Impact, sans-serif; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    main { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(430px, .95fr); }
+    .visual { min-height: 100vh; padding: clamp(28px, 5.3vw, 78px); display: flex; flex-direction: column; justify-content: space-between; gap: 34px; background: linear-gradient(145deg, #f3f7ff, #fff 72%); }
+    .brand { display: inline-flex; width: fit-content; align-items: center; gap: 10px; color: var(--blue); font-size: 18px; font-weight: 800; letter-spacing: .14em; }
+    .mark { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--blue); border-radius: 12px 12px 12px 3px; color: var(--red); font: 800 24px var(--display); }
+    .visual-middle { width: min(670px, 100%); margin: auto 0; }
+    .photo-grid { height: clamp(230px, 34vw, 360px); display: grid; grid-template-columns: 1.1fr .72fr .72fr; grid-template-rows: 1fr 1fr; gap: 12px; }
+    .photo { min-width: 0; overflow: hidden; border-radius: 10px; background-position: center; background-size: cover; }
+    .photo-main { position: relative; grid-column: 1; grid-row: 1 / 3; background-image: linear-gradient(0deg, rgba(16,34,48,.66), transparent 62%), url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85"); }
+    .photo-barber { grid-column: 2; grid-row: 1 / 3; background-image: url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=85"); }
+    .photo-detail { grid-column: 3; grid-row: 1; background-image: url("https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=650&q=85"); }
+    .photo-brand { grid-column: 3; grid-row: 2; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; background: linear-gradient(145deg, #2874e8, #173b70); }
+    .photo-brand span { font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+    .photo-brand strong { font: 700 22px/.95 var(--display); }
+    .photo-caption { position: absolute; right: 12px; bottom: 12px; left: 12px; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .story-copy { margin-top: 24px; }
+    .story-copy .eyebrow { color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .story-copy h1 { max-width: 510px; margin: 10px 0 0; color: #1c2633; font: 800 clamp(34px, 4vw, 48px)/.98 var(--display); text-transform: uppercase; }
+    .story-copy h1 span { color: var(--red); }
+    .visual-footer { color: #8a929a; font-size: 10px; }
+    .panel { min-height: 100vh; padding: clamp(34px, 6vw, 92px); display: grid; place-items: center; background: #fff; box-shadow: -14px 0 42px rgba(34,75,135,.06); }
+    .auth-content { width: min(100%, 465px); }
+    .back-link { display: inline-flex; margin-bottom: 58px; color: #778393; font-size: 11px; font-weight: 600; }
+    .back-link:hover { color: var(--blue); }
+    .eyebrow { color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h2 { margin: 12px 0 8px; font: 700 38px/1 var(--display); letter-spacing: .01em; }
+    .sub { margin: 0 0 30px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    label { color: #516174; font-size: 10px; font-weight: 700; }
+    input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #dfe4e8; border-radius: 9px; outline: 0; color: var(--ink); background: #fff; font-size: 12px; transition: border-color .2s, box-shadow .2s; }
+    input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(40,116,232,.12); }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 88px; }
+    .password-toggle { position: absolute; top: 50%; right: 12px; min-height: 0; padding: 5px 0 5px 8px; transform: translateY(-50%); border: 0; background: transparent; color: var(--blue-dark); font-size: 9px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+    .password-toggle:hover { transform: translateY(-50%); background: transparent; box-shadow: none; color: var(--blue); }
+    button { min-height: 48px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; transition: background .2s, box-shadow .2s; }
+    button:hover { background: var(--blue-dark); box-shadow: 0 6px 16px rgba(40,116,232,.2); }
+    .auth-view { display: none; }
+    .auth-view.active { display: block; }
+    .form-link { display: block; margin-top: 30px; color: #536276; text-align: center; font-size: 11px; font-weight: 500; }
+    .form-link strong { color: var(--blue-dark); }
+    .form-link:hover { text-decoration: underline; }
+    .message { min-height: 20px; margin-top: 12px; font-size: 11px; line-height: 1.5; }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+      .visual { min-height: 0; padding: 23px 20px 20px; gap: 22px; }
+      .brand { font-size: 15px; }
+      .mark { width: 35px; height: 35px; font-size: 21px; }
+      .visual-middle { margin: 0; }
+      .photo-grid { height: clamp(145px, 45vw, 235px); gap: 7px; }
+      .photo { border-radius: 7px; }
+      .photo-brand { padding: 9px; }
+      .photo-brand span { font-size: 7px; }
+      .photo-brand strong { font-size: 16px; }
+      .photo-caption { right: 7px; bottom: 7px; left: 7px; font-size: 7px; }
+      .story-copy { margin-top: 15px; }
+      .story-copy h1 { margin-top: 7px; font-size: 30px; }
+      .visual-footer { display: none; }
+      .panel { min-height: 0; padding: 28px 22px 36px; }
+      .panel { box-shadow: 0 -12px 30px rgba(34,75,135,.05); }
+      .auth-content { max-width: 500px; }
+      .back-link { margin-bottom: 22px; }
+      .sub { margin-bottom: 22px; }
+      .form-link { margin-top: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="visual" aria-label="Pengalaman Rabsky">
+      <a class="brand" href="index.html" aria-label="Rabsky, beranda"><span class="mark">R</span><span>RABSKY</span></a>
+      <div class="visual-middle">
+        <div class="photo-grid" aria-label="Suasana dan layanan Rabsky">
+          <div class="photo photo-main"><span class="photo-caption">Rabsky barber experience</span></div>
+          <div class="photo photo-barber"></div>
+          <div class="photo photo-detail"></div>
+          <div class="photo photo-brand"><span>RABSKY GROOMING</span><strong>Good cut.<br>Good day.</strong></div>
+        </div>
+        <div class="story-copy">
+          <div class="eyebrow">Find your style</div>
+          <h1>Gaya terbaikmu<br><span>dimulai di sini.</span></h1>
+        </div>
+      </div>
+      <div class="visual-footer">© 2026 Rabsky Barbershop · Jakarta, Indonesia</div>
+    </section>
+    <section class="panel">
+      <div class="auth-content">
+        <a class="back-link" href="index.html">← Kembali ke beranda</a>
+        <div class="eyebrow">Akun Rabsky</div>
+        <div class="auth-view active" id="customer-login">
+          <h2>Masuk</h2>
+          <p class="sub">Masuk dengan email dan password akunmu.</p>
+          <form id="customer-login-form">
+            <div class="field"><label for="customer-email">Email</label><input id="customer-email" name="email" type="email" placeholder="nama@email.com" autocomplete="username" required></div>
+            <div class="field"><label for="customer-password">Password</label><div class="password-wrap"><input id="customer-password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-toggle="customer-password" aria-label="Tampilkan password">Lihat</button></div></div>
+            <button type="submit" style="width:100%">Masuk</button>
+          </form>
+          <a class="form-link" href="#" data-show="customer-register">Belum punya akun? <strong>Daftar di sini</strong></a>
+        </div>
+        <div class="auth-view" id="customer-register">
+          <h2>Buat akun</h2>
+          <p class="sub">Daftar untuk menyimpan dan mengelola booking kamu.</p>
+          <form id="register-form">
+            <div class="field"><label for="register-name">Nama lengkap</label><input id="register-name" name="name" type="text" placeholder="Nama kamu" autocomplete="name" required></div>
+            <div class="field"><label for="register-email">Email</label><input id="register-email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required></div>
+            <div class="field"><label for="register-password">Password</label><div class="password-wrap"><input id="register-password" name="password" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-password-toggle="register-password" aria-label="Tampilkan password">Lihat</button></div></div>
+            <div class="field"><label for="register-confirm">Ulangi password</label><div class="password-wrap"><input id="register-confirm" name="confirm" type="password" placeholder="Ulangi password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-password-toggle="register-confirm" aria-label="Tampilkan password">Lihat</button></div></div>
+            <button type="submit" style="width:100%">Buat akun ↗</button>
+          </form>
+          <a class="form-link" href="#" data-show="customer-login">Sudah punya akun? <strong>Masuk</strong></a>
+        </div>
+        <div class="message" id="auth-message" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const CUSTOMER_KEY = "rabsky-customers";
+    const SESSION_KEY = "rabsky-session";
+    const ADMIN_EMAIL = "admin@rabsky.id";
+    const ADMIN_PASSWORD = "RabskyAdmin123!";
+    const message = document.querySelector("#auth-message");
+    const query = new URLSearchParams(location.search);
+
+    function showMessage(text, error) {
+      message.textContent = text;
+      message.style.color = error ? "#a33b37" : "#28734b";
+    }
+
+    function setView(viewId) {
+      document.querySelectorAll(".auth-view").forEach((view) => view.classList.toggle("active", view.id === viewId));
+      message.textContent = "";
+    }
+
+    async function hashPassword(password, saltValues) {
+      if (!globalThis.crypto || !globalThis.crypto.subtle) {
+        throw new Error("Pendaftaran membutuhkan koneksi localhost atau HTTPS. Buka alamat Booking_Barbershop yang terbaru.");
+      }
+      const key = await globalThis.crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+      const bits = await globalThis.crypto.subtle.deriveBits({ name: "PBKDF2", salt: new Uint8Array(saltValues), iterations: 120000, hash: "SHA-256" }, key, 256);
+      return Array.from(new Uint8Array(bits), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    function continueAfterLogin(user) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      if (user.role === "admin") {
+        location.href = "admin.html";
+        return;
+      }
+      if (query.get("next") === "booking") {
+        const mode = query.get("mode") === "quick" ? "quick" : "normal";
+        location.href = `booking.html?mode=${mode}`;
+        return;
+      }
+      location.href = "customer.html";
+    }
+
+    document.querySelectorAll("[data-show]").forEach((link) => link.addEventListener("click", (event) => {
+      event.preventDefault();
+      setView(link.dataset.show);
+    }));
+
+    document.querySelectorAll("[data-password-toggle]").forEach((button) => button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.passwordToggle);
+      const shouldShow = input.type === "password";
+      input.type = shouldShow ? "text" : "password";
+      button.textContent = shouldShow ? "Sembunyikan" : "Lihat";
+      button.setAttribute("aria-label", `${shouldShow ? "Sembunyikan" : "Tampilkan"} password`);
+    }));
+
+    document.querySelector("#register-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const email = data.get("email").trim().toLowerCase();
+      const password = data.get("password");
+      if (password !== data.get("confirm")) {
+        showMessage("Konfirmasi password tidak sama.", true);
+        return;
+      }
+      if (email === ADMIN_EMAIL) {
+        showMessage("Email ini tidak dapat digunakan untuk pendaftaran. Gunakan email lain.", true);
+        return;
+      }
+      const customers = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || "[]");
+      if (customers.some((customer) => customer.email === email)) {
+        showMessage("Email sudah terdaftar. Silakan login.", true);
+        return;
+      }
+      try {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const passwordHash = await hashPassword(password, Array.from(salt));
+        customers.push({ name: data.get("name").trim(), email, salt: Array.from(salt), passwordHash, verified: true, createdAt: new Date().toISOString() });
+        localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customers));
+        form.reset();
+        setView("customer-login");
+        showMessage("Akun berhasil dibuat dan aktif. Silakan login.", false);
+      } catch (error) {
+        showMessage(`Akun gagal dibuat: ${error.message}`, true);
+      }
+    });
+
+    document.querySelector("#customer-login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const email = data.get("email").trim().toLowerCase();
+      if (email === ADMIN_EMAIL) {
+        if (data.get("password") !== ADMIN_PASSWORD) {
+          showMessage("Email atau password tidak sesuai.", true);
+          return;
+        }
+        continueAfterLogin({ role: "admin", email: ADMIN_EMAIL });
+        return;
+      }
+      if (query.get("next") === "admin") {
+        showMessage("Email atau password tidak sesuai.", true);
+        return;
+      }
+      const customers = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || "[]");
+      const customer = customers.find((item) => item.email === email && item.verified);
+      if (!customer) {
+        showMessage("Akun belum terdaftar. Silakan buat akun terlebih dahulu.", true);
+        return;
+      }
+      try {
+        const passwordHash = await hashPassword(data.get("password"), customer.salt);
+        if (passwordHash !== customer.passwordHash) {
+          showMessage("Email atau password tidak sesuai.", true);
+          return;
+        }
+        continueAfterLogin({ role: "customer", name: customer.name, email: customer.email });
+      } catch (error) {
+        showMessage(`Login gagal: ${error.message}`, true);
+      }
+    });
+
+    const existingSession = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    if (existingSession && existingSession.role === "admin" && existingSession.email === ADMIN_EMAIL) {
+      location.replace("admin.html");
+    } else if (existingSession && existingSession.role === "customer" && query.get("next") !== "admin") {
+      if (query.get("next") === "booking") {
+        continueAfterLogin(existingSession);
+      } else {
+        location.replace("customer.html");
+      }
+    }
+  </script>
+</body>
+</html>
